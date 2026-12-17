@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSDI Date Last Insured (DLI) & Multiple DLI Periods Calculator</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--primary); color: #fff; padding: 1.25rem 1rem; text-align: center; }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; background: #172554; padding: 0.65rem 0.75rem; }
+    nav a { color: #cbd5e1; text-decoration: none; padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.84rem; font-weight: 600; }
+    nav a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    nav a.active { background: var(--accent); color: #fff; }
+    .container { max-width: 900px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card h2 { margin: 0 0 1rem; font-size: 1.1rem; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text); }
+    .hint { font-size: 0.75rem; color: var(--muted); display: block; margin-top: 0.2rem; }
+    input[type="number"], input[type="month"], input[type="date"], select, textarea { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .tab-btn { padding: 0.75rem; border: 2px solid var(--primary); background: #fff; color: var(--primary); font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .result-box { background: var(--success-bg); border: 1px solid #a7f3d0; border-radius: 8px; padding: 1.25rem; text-align: center; }
+    .result-box .label { font-size: 0.85rem; font-weight: 700; color: var(--success); text-transform: uppercase; letter-spacing: 0.04em; }
+    .result-box .amount { font-size: 2.1rem; font-weight: 800; color: var(--success); margin: 0.25rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.75rem; }
+    th, td { padding: 0.55rem 0.35rem; border-bottom: 1px solid var(--border); text-align: left; }
+    td.num, th.num { text-align: right; font-weight: 600; }
+    .hidden { display: none; }
+    .btn { padding: 0.6rem 1rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-twp { background: #dbeafe; color: #1e40af; }
+    .badge-sga { background: #fee2e2; color: #991b1b; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .kofi-card { text-align: center; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; }
+    .kofi-card p { margin: 0 0 0.75rem; font-size: 0.88rem; color: var(--muted); }
+    .kofi-btn { display: inline-block; background: #29abe0; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 0.6rem 1.25rem; border-radius: 999px; }
+    .kofi-btn:hover { background: #1d96c8; }
+    .disclaimer { font-size: 0.8rem; color: var(--muted); text-align: center; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SSDI Date Last Insured (DLI) Calculator</h1>
+    <p>Supports Standard 20/40 Rule, Under-Age-31 Special Insured Status, Freeze Periods &amp; Multiple DLI Windows</p>
+  </header>
+  <nav>
+    <a href="index.html" class="">Effects on SSI</a>
+    <a href="deeming.html" class="">Parent &amp; Spouse Deeming</a>
+    <a href="concurrent.html" class="">Concurrent (SSDI + SSI)</a>
+    <a href="twp-epe.html" class="">TWP &amp; EPE Tracker</a>
+    <a href="pia.html" class="">SSDI PIA Calculator</a>
+    <a href="dli.html" class="active">DLI Calculator</a>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>1. Worker Profile &amp; Prior Disability Freeze (For Multiple DLI Periods)</h2>
+      <div class="grid-3">
+        <div>
+          <label for="dDob">Worker's Date of Birth</label>
+          <input type="date" id="dDob" value="1988-05-15" onchange="calcDli()" />
+        </div>
+        <div>
+          <label for="dBlind">Statutory Blindness?</label>
+          <select id="dBlind" onchange="calcDli()">
+            <option value="no">No (20/40 or Under-31 Rule Applies)</option>
+            <option value="yes">Yes (Fully Insured Only — No Recent Work Test)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dMode">Input Mode</label>
+          <select id="dMode" onchange="toggleDliMode()">
+            <option value="years">By Annual Earnings ($)</option>
+            <option value="qcs">By Annual Credits / QCs (0–4 per year)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px dashed var(--border);">
+        <label>Optional: Prior Established Period of Disability (Freeze) — Creates Multiple DLI Periods</label>
+        <span class="hint" style="margin-bottom: 0.5rem;">Under 20 CFR 404.130(f) &amp; POMS RS 00301.120, quarters wholly or partially inside an established disability freeze are excluded from the 40-quarter lookback, extending or creating a second DLI period.</span>
+        <div class="grid-2">
+          <div>
+            <label for="freezeStart">Prior Freeze Start Quarter (Optional)</label>
+            <input type="month" id="freezeStart" onchange="calcDli()" />
+          </div>
+          <div>
+            <label for="freezeEnd">Prior Freeze End Quarter (Optional)</label>
+            <input type="month" id="freezeEnd" onchange="calcDli()" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Work History (Earnings or Quarters of Coverage by Year)</h2>
+      <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Add each year you had covered earnings. Official SSA Quarter of Coverage (QC) thresholds from 1990 through 2027 ($1,970/QC in 2027) are built in.</p>
+      <div class="grid-3">
+        <div>
+          <label for="addYear">Calendar Year</label>
+          <input type="number" id="addYear" value="2023" min="1975" max="2030" />
+        </div>
+        <div>
+          <label for="addVal" id="lblAddVal">Annual Covered Earnings ($)</label>
+          <input type="number" id="addVal" value="24000" min="0" step="1" />
+        </div>
+        <div style="display: flex; align-items: flex-end;">
+          <button class="btn btn-primary" style="width: 100%;" onclick="addWorkYear()">+ Add / Update Year</button>
+        </div>
+      </div>
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button class="btn btn-secondary" onclick="loadSampleMultipleDli()">Load Sample (Multiple DLI Periods)</button>
+        <button class="btn btn-secondary" onclick="clearWorkYears()">Clear History</button>
+      </div>
+
+      <div style="overflow-x: auto; margin-top: 0.75rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th class="num">QC Threshold</th>
+              <th class="num">Entered Amount</th>
+              <th class="num">QCs Earned (Max 4)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="workHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Calculated Date Last Insured (DLI) &amp; Insured Periods</h2>
+      <div class="grid-2">
+        <div class="result-box">
+          <div class="label">Latest / Final Date Last Insured (DLI)</div>
+          <div class="amount" style="font-size: 1.85rem;" id="outLatestDli">Dec 31, 2028</div>
+          <div style="font-size: 0.85rem; color: #065f46;" id="outTotalQcs">Total Lifetime Credits: 20 QCs</div>
+        </div>
+        <div class="result-box" style="background: #eff6ff; border-color: #bfdbfe;">
+          <div class="label" style="color: #1e3a8a;">All Insured DLI Periods Detected</div>
+          <div class="amount" style="font-size: 1.5rem; color: #1e3a8a;" id="outPeriodCount">1 Period</div>
+          <div style="font-size: 0.85rem; color: #1e40af;" id="outRuleSummary">Qualified via 20/40 Rule</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>DLI Period #</th>
+            <th>Insured Window (First Quarter &rarr; DLI)</th>
+            <th>Qualifying Rule</th>
+          </tr>
+        </thead>
+        <tbody id="dliPeriodsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="kofi-card">
+      <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
+    </div>
+    <div class="disclaimer">
+      Educational estimate based on 20 CFR 404.130 (20/40 rule, Special Insured Status under age 31, Rule III repeat disability under 31, and disability freeze exclusions). Verify official SEQY/DEQY records with SSA.
+    </div>
+  </div>
+
+  <script>
+    const QC_TABLE = {
+      1990:520, 1991:540, 1992:570, 1993:590, 1994:620, 1995:630, 1996:640, 1997:670, 1998:700, 1999:740,
+      2000:780, 2001:830, 2002:870, 2003:890, 2004:900, 2005:920, 2006:970, 2007:1000, 2008:1050, 2009:1090,
+      2010:1120, 2011:1120, 2012:1130, 2013:1160, 2014:1200, 2015:1220, 2016:1260, 2017:1300, 2018:1320, 2019:1360,
+      2020:1410, 2021:1470, 2022:1510, 2023:1640, 2024:1730, 2025:1810, 2026:1890, 2027:1970
+    };
+
+    const Q_END_DATES = ["Mar 31", "Jun 30", "Sep 30", "Dec 31"];
+    const Q_START_DATES = ["Jan 1", "Apr 1", "Jul 1", "Oct 1"];
+
+    let workYears = [
+      { year: 2019, val: 25000 },
+      { year: 2020, val: 26000 },
+      { year: 2021, val: 28000 },
+      { year: 2022, val: 30000 },
+      { year: 2023, val: 31000 }
+    ];
+
+    function getQcCost(y) {
+      if (QC_TABLE[y]) return QC_TABLE[y];
+      if (y < 1990) return 500;
+      return 1970;
+    }
+
+    function toggleDliMode() {
+      const mode = document.getElementById("dMode").value;
+      document.getElementById("lblAddVal").textContent = mode === "years" ? "Annual Covered Earnings ($)" : "Credits / QCs Earned (0–4)";
+      document.getElementById("addVal").value = mode === "years" ? 25000 : 4;
+      calcDli();
+    }
+
+    function addWorkYear() {
+      const y = parseInt(document.getElementById("addYear").value, 10);
+      const v = Math.max(0, parseFloat(document.getElementById("addVal").value) || 0);
+      if (!y) return;
+      const idx = workYears.findIndex(w => w.year === y);
+      if (idx >= 0) workYears[idx].val = v;
+      else workYears.push({ year: y, val: v });
+      workYears.sort((a, b) => a.year - b.year);
+      calcDli();
+    }
+
+    function removeWorkYear(y) {
+      workYears = workYears.filter(w => w.year !== y);
+      calcDli();
+    }
+
+    function clearWorkYears() {
+      workYears = [];
+      calcDli();
+    }
+
+    function loadSampleMultipleDli() {
+      document.getElementById("dDob").value = "1985-04-10";
+      document.getElementById("dMode").value = "qcs";
+      toggleDliMode();
+      // Worker worked 2008-2012 (20 QCs -> 1st DLI Dec 31, 2017), stopped, then worked 2022-2026 (20 QCs -> 2nd DLI Dec 31, 2031)
+      workYears = [
+        { year: 2008, val: 4 },
+        { year: 2009, val: 4 },
+        { year: 2010, val: 4 },
+        { year: 2011, val: 4 },
+        { year: 2012, val: 4 },
+        { year: 2022, val: 4 },
+        { year: 2023, val: 4 },
+        { year: 2024, val: 4 },
+        { year: 2025, val: 4 },
+        { year: 2026, val: 4 }
+      ];
+      calcDli();
+    }
+
+    function dateToQIdx(dateStr) {
+      const parts = dateStr.split("-");
+      const y = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      const q = Math.floor((m - 1) / 3);
+      return y * 4 + q;
+    }
+
+    function qIdxToEndStr(qIdx) {
+      const y = Math.floor(qIdx / 4);
+      const q = qIdx % 4;
+      return `${Q_END_DATES[q]}, ${y}`;
+    }
+
+    function qIdxToStartStr(qIdx) {
+      const y = Math.floor(qIdx / 4);
+      const q = qIdx % 4;
+      return `${Q_START_DATES[q]}, ${y}`;
+    }
+
+    function calcDli() {
+      const dobStr = document.getElementById("dDob").value || "1988-05-15";
+      const blind = document.getElementById("dBlind").value === "yes";
+      const mode = document.getElementById("dMode").value;
+      const fStartStr = document.getElementById("freezeStart").value;
+      const fEndStr = document.getElementById("freezeEnd").value;
+
+      const fStartQ = fStartStr ? dateToQIdx(fStartStr + "-01") : null;
+      const fEndQ = fEndStr ? dateToQIdx(fEndStr + "-01") : null;
+
+      const tbody = document.getElementById("workHistoryBody");
+      tbody.innerHTML = "";
+
+      const qMap = {};
+      let totalLifetimeQcs = 0;
+
+      workYears.forEach(w => {
+        const cost = getQcCost(w.year);
+        const qcs = mode === "years" ? Math.min(4, Math.floor(w.val / cost)) : Math.min(4, Math.floor(w.val));
+        totalLifetimeQcs += qcs;
+        for (let i = 0; i < qcs; i++) {
+          qMap[w.year * 4 + i] = true;
+        }
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${w.year}</strong></td>
+          <td class="num">$${cost.toLocaleString()}</td>
+          <td class="num">${mode === "years" ? "$" + w.val.toLocaleString() : qcs + " QCs"}</td>
+          <td class="num">${qcs} / 4</td>
+          <td style="text-align:right;"><button class="btn btn-danger" onclick="removeWorkYear(${w.year})">Remove</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      if (workYears.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;padding:1rem;">No work years entered. Add years above or click "Load Sample (Multiple DLI Periods)".</td></tr>`;
+      }
+
+      const dobParts = dobStr.split("-");
+      const birthYear = parseInt(dobParts[0], 10);
+      const birthMonth = parseInt(dobParts[1], 10);
+      const birthQ = birthYear * 4 + Math.floor((birthMonth - 1) / 3);
+      const qAge21 = (birthYear + 21) * 4 + Math.floor((birthMonth - 1) / 3);
+      const qAge31 = (birthYear + 31) * 4 + Math.floor((birthMonth - 1) / 3);
+      const qAge62 = (birthYear + 62) * 4 + Math.floor((birthMonth - 1) / 3);
+
+      const minYear = workYears.length ? workYears[0].year : 2000;
+      const maxYear = workYears.length ? Math.max(workYears[workYears.length - 1].year + 12, birthYear + 66) : 2035;
+      const startScanQ = Math.max(birthQ + 6, minYear * 4);
+      const endScanQ = Math.min(maxYear * 4 + 3, qAge62 + 8);
+
+      function isFreezeQ(q) {
+        return fStartQ !== null && fEndQ !== null && q >= fStartQ && q <= fEndQ;
+      }
+
+      function checkQuarter(q) {
+        // Count total QCs earned up through quarter q
+        let totalQcsUpToQ = 0;
+        for (let k = birthQ - 16; k <= q; k++) {
+          if (qMap[k]) totalQcsUpToQ++;
+        }
+        if (totalQcsUpToQ < 6) return null;
+
+        // Fully insured requirement: 1 QC per elapsed year after age 21 up to year before q (min 6, max 40)
+        const qYear = Math.floor(q / 4);
+        const age21Year = birthYear + 21;
+        let elapsedYears = Math.max(0, qYear - age21Year - 1);
+        if (fStartQ !== null && fEndQ !== null) {
+          const fStartY = Math.floor(fStartQ / 4);
+          const fEndY = Math.min(qYear - 1, Math.floor(fEndQ / 4));
+          if (fEndY >= fStartY) {
+            elapsedYears = Math.max(0, elapsedYears - (fEndY - fStartY + 1));
+          }
+        }
+        const neededFully = Math.min(40, Math.max(6, elapsedYears));
+        if (totalQcsUpToQ < neededFully) return null;
+
+        if (blind) return "Rule IV: Statutory Blindness (Fully Insured)";
+
+        // Rule I: 20/40 Rule (excluding freeze quarters)
+        let nonFreezeCount = 0;
+        let qcsIn40 = 0;
+        let cursor = q;
+        while (nonFreezeCount < 40 && cursor >= birthQ - 20) {
+          if (!isFreezeQ(cursor)) {
+            nonFreezeCount++;
+            if (qMap[cursor]) qcsIn40++;
+          }
+          cursor--;
+        }
+        if (qcsIn40 >= 20) return "Rule I: Standard 20/40 Rule";
+
+        // Rule II: Special Insured Status Before Age 31
+        if (q < qAge31) {
+          let periodStart = qAge21 + 1;
+          let elapsedQ = 0;
+          let qcsInPeriod = 0;
+          for (let k = periodStart; k <= q; k++) {
+            if (!isFreezeQ(k)) {
+              elapsedQ++;
+              if (qMap[k]) qcsInPeriod++;
+            }
+          }
+          if (elapsedQ < 12) {
+            // Need 6 QCs in 12-quarter period ending with q
+            let nf12 = 0;
+            let qcs12 = 0;
+            let c12 = q;
+            while (nf12 < 12 && c12 >= birthQ - 12) {
+              if (!isFreezeQ(c12)) {
+                nf12++;
+                if (qMap[c12]) qcs12++;
+              }
+              c12--;
+            }
+            if (qcs12 >= 6) return "Rule II: Under Age 31 (6-in-12 Quarters)";
+          } else {
+            const evenElapsed = elapsedQ % 2 === 1 ? elapsedQ - 1 : elapsedQ;
+            if (qcsInPeriod >= evenElapsed / 2 && qcsInPeriod >= 6) {
+              return "Rule II: Under Age 31 (Half of Quarters After 21)";
+            }
+          }
+        }
+        return null;
+      }
+
+      const periods = [];
+      let currentPeriod = null;
+
+      for (let q = startScanQ; q <= endScanQ; q++) {
+        const rule = checkQuarter(q);
+        if (rule) {
+          if (!currentPeriod) {
+            currentPeriod = { startQ: q, endQ: q, rules: new Set([rule]) };
+          } else {
+            currentPeriod.endQ = q;
+            currentPeriod.rules.add(rule);
+          }
+        } else {
+          if (currentPeriod) {
+            periods.push(currentPeriod);
+            currentPeriod = null;
+          }
+        }
+      }
+      if (currentPeriod) periods.push(currentPeriod);
+
+      const pBody = document.getElementById("dliPeriodsBody");
+      pBody.innerHTML = "";
+
+      if (periods.length === 0) {
+        document.getElementById("outLatestDli").textContent = "Not Currently Insured";
+        document.getElementById("outTotalQcs").textContent = `Total Lifetime Credits: ${totalLifetimeQcs} QCs`;
+        document.getElementById("outPeriodCount").textContent = "0 Periods";
+        document.getElementById("outRuleSummary").textContent = "Needs more QCs for 20/40 or Under-31 test";
+        pBody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:1rem;">No insured DLI periods found with current work history.</td></tr>`;
+      } else {
+        const latest = periods[periods.length - 1];
+        document.getElementById("outLatestDli").textContent = qIdxToEndStr(latest.endQ);
+        document.getElementById("outTotalQcs").textContent = `Total Lifetime Credits: ${totalLifetimeQcs} QCs`;
+        document.getElementById("outPeriodCount").textContent = `${periods.length} Insured ${periods.length === 1 ? "Period" : "Periods"}`;
+        document.getElementById("outRuleSummary").textContent = Array.from(latest.rules).join(" / ");
+
+        periods.forEach((p, idx) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>Period ${idx + 1}</strong></td>
+            <td>${qIdxToStartStr(p.startQ)} &rarr; <strong>${qIdxToEndStr(p.endQ)}</strong></td>
+            <td><span class="badge badge-twp">${Array.from(p.rules).join(", ")}</span></td>
+          `;
+          pBody.appendChild(tr);
+        });
+      }
+    }
+
+    calcDli();
+  </script>
+</body>
+</html>

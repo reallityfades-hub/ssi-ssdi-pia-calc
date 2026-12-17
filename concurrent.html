@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Concurrent SSDI & SSI Benefits Calculator</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: var(--primary); color: #fff; padding: 1.25rem 1rem; text-align: center; }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.4rem; }
+    header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; background: #172554; padding: 0.65rem 0.75rem; }
+    nav a { color: #cbd5e1; text-decoration: none; padding: 0.45rem 0.85rem; border-radius: 6px; font-size: 0.88rem; font-weight: 600; }
+    nav a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    nav a.active { background: var(--accent); color: #fff; }
+    .container { max-width: 860px; margin: 1.5rem auto; padding: 0 1rem; display: grid; gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card h2 { margin: 0 0 1rem; font-size: 1.1rem; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--text); }
+    .hint { font-size: 0.75rem; color: var(--muted); display: block; margin-top: 0.2rem; }
+    input[type="number"], input[type="month"], select { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; background: #fff; }
+    input:focus, select:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .tab-btn { padding: 0.75rem; border: 2px solid var(--primary); background: #fff; color: var(--primary); font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 0.95rem; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .result-box { background: var(--success-bg); border: 1px solid #a7f3d0; border-radius: 8px; padding: 1.25rem; text-align: center; }
+    .result-box .label { font-size: 0.88rem; font-weight: 700; color: var(--success); text-transform: uppercase; letter-spacing: 0.04em; }
+    .result-box .amount { font-size: 2.2rem; font-weight: 800; color: var(--success); margin: 0.25rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.75rem; }
+    th, td { padding: 0.55rem 0.35rem; border-bottom: 1px solid var(--border); text-align: left; }
+    td.num, th.num { text-align: right; font-weight: 600; }
+    .hidden { display: none; }
+    .btn { padding: 0.6rem 1rem; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .badge-twp { background: #dbeafe; color: #1e40af; }
+    .badge-sga { background: #fee2e2; color: #991b1b; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .kofi-card { text-align: center; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; }
+    .kofi-card p { margin: 0 0 0.75rem; font-size: 0.88rem; color: var(--muted); }
+    .kofi-btn { display: inline-block; background: #29abe0; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 0.92rem; padding: 0.6rem 1.25rem; border-radius: 999px; }
+    .kofi-btn:hover { background: #1d96c8; }
+    .disclaimer { font-size: 0.8rem; color: var(--muted); text-align: center; margin-bottom: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2027 Concurrent SSDI &amp; SSI Benefits Calculator</h1>
+    <p>Combined Title II (SSDI) &amp; Title XVI (SSI) Modeling (2027 Rates: $1,029 FBR / $1,770 SGA)</p>
+  </header>
+  <nav>
+    <a href="index.html" class="">Effects on SSI</a>
+    <a href="deeming.html" class="">Parent &amp; Spouse Deeming</a>
+    <a href="concurrent.html" class="active">Concurrent (SSDI + SSI)</a>
+    <a href="twp-epe.html" class="">TWP &amp; EPE Tracker</a>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>1. Benefit Status &amp; Work Incentive Phase</h2>
+      <div class="grid-2">
+        <div>
+          <label for="cSsdi">Gross Monthly SSDI Benefit ($/mo)</label>
+          <input type="number" id="cSsdi" value="600" min="0" step="1" oninput="calcConcurrent()" />
+          <span class="hint">Your Title II monthly benefit amount before Medicare deduction</span>
+        </div>
+        <div>
+          <label for="cPhase">Current SSDI Work Incentive Phase</label>
+          <select id="cPhase" onchange="calcConcurrent()">
+            <option value="twp">Trial Work Period (TWP) / 3-Mo Grace Period (SSDI stays payable)</option>
+            <option value="epe">Extended Period of Eligibility (EPE) — After TWP &amp; Grace Period</option>
+          </select>
+        </div>
+        <div>
+          <label for="cBlind">Statutory Blindness Status</label>
+          <select id="cBlind" onchange="calcConcurrent()">
+            <option value="no">Non-Blind ($1,770/mo SGA in 2027)</option>
+            <option value="yes">Statutorily Blind ($2,950/mo SGA in 2027)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cLiving">SSI Living Arrangement</label>
+          <select id="cLiving" onchange="calcConcurrent()">
+            <option value="none">Pays own food &amp; shelter ($1,029 FBR)</option>
+            <option value="vtr">Receives food &amp; shelter in another's household (1/3 VTR)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Monthly Earnings, Other Income &amp; Deductions</h2>
+      <div class="grid-2">
+        <div>
+          <label for="cWages">Gross Monthly Wages / Self-Employment ($/mo)</label>
+          <input type="number" id="cWages" value="0" min="0" step="1" oninput="calcConcurrent()" />
+          <span class="hint">2027 TWP trigger: $1,270/mo | 2027 SGA: $1,770/mo ($2,950 blind)</span>
+        </div>
+        <div>
+          <label for="cIrwe">IRWE / Blind Work Expenses ($/mo)</label>
+          <input type="number" id="cIrwe" value="0" min="0" step="1" oninput="calcConcurrent()" />
+          <span class="hint">Deducted for both SSDI SGA test and SSI earned income</span>
+        </div>
+        <div>
+          <label for="cSeie">Student Earned Income Exclusion ($/mo)</label>
+          <input type="number" id="cSeie" value="0" min="0" max="2500" step="1" oninput="calcConcurrent()" />
+          <span class="hint">Applies to SSI only (up to $2,500/mo in 2027 if under 22 &amp; in school)</span>
+        </div>
+        <div>
+          <label for="cOtherUnearned">Other Unearned Income ($/mo)</label>
+          <input type="number" id="cOtherUnearned" value="0" min="0" step="1" oninput="calcConcurrent()" />
+          <span class="hint">Pensions, VA benefits, etc. (affects SSI only)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Estimated 2027 Combined Monthly Income</h2>
+      <div class="grid-3">
+        <div class="result-box">
+          <div class="label">Payable SSDI</div>
+          <div class="amount" style="font-size: 1.65rem;" id="outSsdi">$600.00</div>
+        </div>
+        <div class="result-box">
+          <div class="label">Payable Federal SSI</div>
+          <div class="amount" style="font-size: 1.65rem;" id="outSsi">$449.00</div>
+        </div>
+        <div class="result-box" style="background: #eff6ff; border-color: #bfdbfe;">
+          <div class="label" style="color: #1e3a8a;">Total Monthly Cash</div>
+          <div class="amount" style="font-size: 1.65rem; color: #1e3a8a;" id="outTotal">$1,049.00</div>
+        </div>
+      </div>
+      <table>
+        <tr><td>Countable Earnings for SSDI SGA Test (Gross Wages - IRWE)</td><td class="num" id="rowSgaCount">$0.00</td></tr>
+        <tr><td>SSDI Payment Status</td><td class="num" id="rowSsdiStatus">Payable (Below SGA)</td></tr>
+        <tr><td>Adjusted 2027 SSI Federal Benefit Rate</td><td class="num" id="rowSsiFbr">$1,029.00</td></tr>
+        <tr><td>Countable Unearned Income for SSI (Payable SSDI + Other - $20)</td><td class="num" id="rowSsiUnearned">$580.00</td></tr>
+        <tr><td>Countable Earned Income for SSI (after SEIE, rem $20, $65, IRWE &amp; 1/2)</td><td class="num" id="rowSsiEarned">$0.00</td></tr>
+        <tr><td><strong>Total Monthly Income (SSDI + SSI + Gross Wages + Other)</strong></td><td class="num" id="rowAllCash">$1,049.00</td></tr>
+      </table>
+    </div>
+
+    <div class="kofi-card">
+      <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
+    </div>
+    <div class="disclaimer">
+      Educational estimate based on 2027 Federal SSA concurrent rules. In EPE months where SSDI suspends due to SGA, SSI automatically recalculates without counting suspended SSDI.
+    </div>
+  </div>
+
+  <script>
+    function fmt(num) {
+      return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function calcConcurrent() {
+      const grossSsdi = Math.max(0, parseFloat(document.getElementById("cSsdi").value) || 0);
+      const phase = document.getElementById("cPhase").value;
+      const blind = document.getElementById("cBlind").value === "yes";
+      const living = document.getElementById("cLiving").value;
+      const wages = Math.max(0, parseFloat(document.getElementById("cWages").value) || 0);
+      const irwe = Math.max(0, parseFloat(document.getElementById("cIrwe").value) || 0);
+      const seieInput = Math.min(2500, Math.max(0, parseFloat(document.getElementById("cSeie").value) || 0));
+      const otherUnearned = Math.max(0, parseFloat(document.getElementById("cOtherUnearned").value) || 0);
+
+      const sgaLimit = blind ? 2950 : 1770;
+      const sgaCountable = Math.max(0, wages - irwe);
+      let payableSsdi = grossSsdi;
+      let ssdiStatusText = "";
+
+      if (phase === "twp") {
+        payableSsdi = grossSsdi;
+        ssdiStatusText = wages >= 1270 ? "Payable (Uses 1 TWP Month)" : "Payable (Below $1,270 TWP)";
+      } else {
+        if (sgaCountable >= sgaLimit) {
+          payableSsdi = 0;
+          ssdiStatusText = "Suspended (Exceeds " + fmt(sgaLimit) + " SGA)";
+        } else {
+          payableSsdi = grossSsdi;
+          ssdiStatusText = "Payable (Below " + fmt(sgaLimit) + " SGA)";
+        }
+      }
+
+      const baseFbr = 1029;
+      const vtr = living === "vtr" ? Math.round((baseFbr / 3) * 100) / 100 : 0;
+      const adjFbr = Math.max(0, baseFbr - vtr);
+
+      const totalUnearned = payableSsdi + otherUnearned;
+      const genUsed = Math.min(20, totalUnearned);
+      const countUnearned = Math.max(0, totalUnearned - genUsed);
+      const remGen = 20 - genUsed;
+
+      const seieUsed = Math.min(wages, seieInput);
+      let remEarned = Math.max(0, wages - seieUsed);
+      remEarned = Math.max(0, remEarned - remGen);
+      remEarned = Math.max(0, remEarned - 65);
+      remEarned = Math.max(0, remEarned - irwe);
+      const countEarned = remEarned * 0.5;
+
+      const totalSsiCountable = countUnearned + countEarned;
+      const payableSsi = Math.max(0, adjFbr - totalSsiCountable);
+      const totalBenefits = payableSsdi + payableSsi;
+      const allCash = totalBenefits + wages + otherUnearned;
+
+      document.getElementById("outSsdi").textContent = fmt(payableSsdi);
+      document.getElementById("outSsi").textContent = fmt(payableSsi);
+      document.getElementById("outTotal").textContent = fmt(totalBenefits);
+      document.getElementById("rowSgaCount").textContent = fmt(sgaCountable);
+      document.getElementById("rowSsdiStatus").textContent = ssdiStatusText;
+      document.getElementById("rowSsiFbr").textContent = fmt(adjFbr);
+      document.getElementById("rowSsiUnearned").textContent = fmt(countUnearned);
+      document.getElementById("rowSsiEarned").textContent = fmt(countEarned);
+      document.getElementById("rowAllCash").textContent = fmt(allCash);
+    }
+    calcConcurrent();
+  </script>
+</body>
+</html>
