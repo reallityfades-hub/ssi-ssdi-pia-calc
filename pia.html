@@ -71,10 +71,9 @@
   <nav>
     <a href="index.html" class="">Effects on SSI</a>
     <a href="deeming.html" class="">Parent &amp; Spouse Deeming</a>
+    <a href="pia.html" class="active">SSDI PIA</a>
     <a href="concurrent.html" class="">Concurrent (SSDI + SSI)</a>
     <a href="twp-epe.html" class="">TWP &amp; EPE Tracker</a>
-    <a href="pia.html" class="active">SSDI PIA Calculator</a>
-    <a href="dli.html" class="">DLI Calculator</a>
   </nav>
 
   <div class="container">
@@ -97,6 +96,26 @@
             <option value="2022">2022 ($1,024 &amp; $6,172 Bend Points)</option>
             <option value="2021">2021 ($996 &amp; $6,002 Bend Points)</option>
             <option value="2020">2020 ($960 &amp; $5,785 Bend Points)</option>
+            <option value="2019">2019 ($926 &amp; $5,583 Bend Points)</option>
+            <option value="2018">2018 ($895 &amp; $5,397 Bend Points)</option>
+            <option value="2017">2017 ($885 &amp; $5,336 Bend Points)</option>
+            <option value="2016">2016 ($856 &amp; $5,157 Bend Points)</option>
+            <option value="2015">2015 ($826 &amp; $4,980 Bend Points)</option>
+            <option value="2014">2014 ($816 &amp; $4,917 Bend Points)</option>
+            <option value="2013">2013 ($791 &amp; $4,768 Bend Points)</option>
+            <option value="2012">2012 ($767 &amp; $4,624 Bend Points)</option>
+            <option value="2011">2011 ($749 &amp; $4,517 Bend Points)</option>
+            <option value="2010">2010 ($761 &amp; $4,586 Bend Points)</option>
+            <option value="2009">2009 ($748 &amp; $4,505 Bend Points)</option>
+            <option value="2008">2008 ($711 &amp; $4,288 Bend Points)</option>
+            <option value="2007">2007 ($680 &amp; $4,100 Bend Points)</option>
+            <option value="2006">2006 ($656 &amp; $3,955 Bend Points)</option>
+            <option value="2005">2005 ($627 &amp; $3,779 Bend Points)</option>
+            <option value="2004">2004 ($612 &amp; $3,689 Bend Points)</option>
+            <option value="2003">2003 ($606 &amp; $3,653 Bend Points)</option>
+            <option value="2002">2002 ($592 &amp; $3,567 Bend Points)</option>
+            <option value="2001">2001 ($561 &amp; $3,381 Bend Points)</option>
+            <option value="2000">2000 ($531 &amp; $3,202 Bend Points)</option>
           </select>
           <span class="hint">SSA locks bend points to the year you first become disabled (or turn 62)</span>
         </div>
@@ -171,14 +190,34 @@
       <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
     </div>
     <div class="disclaimer">
-      Educational estimate based on official SSA bend points (2020–2027), SSDI 1-for-5 dropout rules (max 5 dropout years, min 2 computation years), and SSA COLA compounding.
+      Educational estimate based on official SSA bend points (2000–2027), SSDI 1-for-5 dropout rules (max 5 dropout years, min 2 computation years), and SSA COLA compounding through January 2027.
     </div>
   </div>
 
   <script>
     const BEND_POINTS = {
-      2020: { bp1: 960, bp2: 5785, colas: [0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
-      2021: { bp1: 996, bp2: 6002, colas: [0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2000: { bp1: 531,  bp2: 3202, colas: [0.035, 0.026, 0.014, 0.021, 0.027, 0.041, 0.033, 0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2001: { bp1: 561,  bp2: 3381, colas: [0.026, 0.014, 0.021, 0.027, 0.041, 0.033, 0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2002: { bp1: 592,  bp2: 3567, colas: [0.014, 0.021, 0.027, 0.041, 0.033, 0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2003: { bp1: 606,  bp2: 3653, colas: [0.021, 0.027, 0.041, 0.033, 0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2004: { bp1: 612,  bp2: 3689, colas: [0.027, 0.041, 0.033, 0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2005: { bp1: 627,  bp2: 3779, colas: [0.041, 0.033, 0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2006: { bp1: 656,  bp2: 3955, colas: [0.033, 0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2007: { bp1: 680,  bp2: 4100, colas: [0.023, 0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2008: { bp1: 711,  bp2: 4288, colas: [0.058, 0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2009: { bp1: 748,  bp2: 4505, colas: [0.000, 0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2010: { bp1: 761,  bp2: 4586, colas: [0.000, 0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2011: { bp1: 749,  bp2: 4517, colas: [0.036, 0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2012: { bp1: 767,  bp2: 4624, colas: [0.017, 0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2013: { bp1: 791,  bp2: 4768, colas: [0.015, 0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2014: { bp1: 816,  bp2: 4917, colas: [0.017, 0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2015: { bp1: 826,  bp2: 4980, colas: [0.000, 0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2016: { bp1: 856,  bp2: 5157, colas: [0.003, 0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2017: { bp1: 885,  bp2: 5336, colas: [0.020, 0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2018: { bp1: 895,  bp2: 5397, colas: [0.028, 0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2019: { bp1: 926,  bp2: 5583, colas: [0.016, 0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2020: { bp1: 960,  bp2: 5785, colas: [0.013, 0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
+      2021: { bp1: 996,  bp2: 6002, colas: [0.059, 0.087, 0.032, 0.025, 0.028, 0.036] },
       2022: { bp1: 1024, bp2: 6172, colas: [0.087, 0.032, 0.025, 0.028, 0.036] },
       2023: { bp1: 1115, bp2: 6721, colas: [0.032, 0.025, 0.028, 0.036] },
       2024: { bp1: 1174, bp2: 7078, colas: [0.025, 0.028, 0.036] },
@@ -201,4 +240,79 @@
       document.getElementById("btnDirect").classList.toggle("active", mode === "direct");
       document.getElementById("btnEarnings").classList.toggle("active", mode === "earnings");
       document.getElementById("directAimeBox").classList.toggle("hidden", mode !== "direct");
-      document.getElementById("earningsSection
+      document.getElementById("earningsSection").classList.toggle("hidden", mode !== "earnings");
+      document.getElementById("rowCompYears").classList.toggle("hidden", mode !== "earnings");
+      calcPia();
+    }
+
+    function calcPia() {
+      const year = parseInt(document.getElementById("eligYear").value, 10);
+      const bp = BEND_POINTS[year] || BEND_POINTS[2027];
+      let aime = 0;
+
+      if (piaMode === "direct") {
+        aime = Math.floor(Math.max(0, parseFloat(document.getElementById("directAime").value) || 0));
+      } else {
+        const birthYear = parseInt(document.getElementById("birthYear").value, 10) || 1985;
+        const onsetYear = parseInt(document.getElementById("onsetYear").value, 10) || 2027;
+        const childDrop = Math.min(3, Math.max(0, parseInt(document.getElementById("childCareYears").value, 10) || 0));
+
+        const yearAge22 = birthYear + 22;
+        const elapsed = Math.max(2, onsetYear - yearAge22);
+        const regularDrop = Math.min(5, Math.floor(elapsed / 5));
+        const totalDrop = regularDrop + childDrop;
+        const compYears = Math.max(2, elapsed - totalDrop);
+
+        const rawLines = document.getElementById("indexedList").value.split(/[\n,]+/);
+        const nums = rawLines
+          .map(s => parseFloat(s.replace(/[^0-9.]/g, "")))
+          .filter(n => !isNaN(n) && n >= 0)
+          .sort((a, b) => b - a);
+
+        const topYears = nums.slice(0, compYears);
+        const sumTop = topYears.reduce((acc, v) => acc + v, 0);
+        aime = Math.floor(sumTop / (compYears * 12));
+
+        document.getElementById("valCompYears").textContent = `${elapsed} elapsed - ${regularDrop} reg - ${childDrop} child = ${compYears} comp yrs`;
+      }
+
+      const tier1 = Math.min(aime, bp.bp1) * 0.90;
+      const tier2 = Math.max(0, Math.min(aime, bp.bp2) - bp.bp1) * 0.32;
+      const tier3 = Math.max(0, aime - bp.bp2) * 0.15;
+
+      const rawPia = tier1 + tier2 + tier3;
+      const basePia = Math.floor(rawPia * 10) / 10;
+
+      let colaPia = basePia;
+      let mult = 1;
+      bp.colas.forEach(c => {
+        colaPia = Math.floor(colaPia * (1 + c) * 10) / 10;
+        mult *= (1 + c);
+      });
+
+      const finalCheck = Math.floor(colaPia);
+      // SSDI Maximum Family Benefit is capped at the lesser of 85% of AIME (not below 100% PIA) or 150% of PIA
+      const mfb = Math.floor(Math.max(colaPia, Math.min(colaPia * 1.5, aime * 0.85)) * 10) / 10;
+
+      document.getElementById("lblBp1").textContent = fmt0(bp.bp1);
+      document.getElementById("lblBp1b").textContent = fmt0(bp.bp1);
+      document.getElementById("lblBp2").textContent = fmt0(bp.bp2);
+      document.getElementById("lblBp2b").textContent = fmt0(bp.bp2);
+
+      document.getElementById("valAime").textContent = fmt0(aime);
+      document.getElementById("valTier1").textContent = fmt2(tier1);
+      document.getElementById("valTier2").textContent = fmt2(tier2);
+      document.getElementById("valTier3").textContent = fmt2(tier3);
+      document.getElementById("valCola").textContent = bp.colas.length ? `${mult.toFixed(4)}x (${bp.colas.length} COLAs)` : "1.0000x (2027 Base)";
+      document.getElementById("valFinalCheck").textContent = fmt2(finalCheck);
+
+      document.getElementById("outBasePia").textContent = fmt2(basePia);
+      document.getElementById("outAimeNote").textContent = `Based on AIME of ${fmt0(aime)} (${year} Bend Points)`;
+      document.getElementById("outColaPia").textContent = fmt2(finalCheck);
+      document.getElementById("outMfbNote").textContent = `Estimated SSDI Family Maximum (MFB): ${fmt2(mfb)}`;
+    }
+
+    calcPia();
+  </script>
+</body>
+</html>
