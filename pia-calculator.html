@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Social Security PIA &amp; Family Maximum Calculator</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent-bg: #eff6ff;
+      --success: #15803d;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.5;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 22px; }
+    h1 { font-size: 1.75rem; margin: 0 0 6px; color: var(--primary); }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      margin: 0 0 14px;
+      color: var(--primary);
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 5px; }
+    .help { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    input[type="number"], input[type="date"], select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--accent-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .stat-value { font-size: 1.45rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+    .stat-value.green { color: var(--success); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .summary-table td:last-child { text-align: right; font-weight: 600; }
+    .summary-table tr.total-row td {
+      font-weight: 700;
+      border-top: 2px solid #cbd5e1;
+      border-bottom: none;
+      font-size: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .b-inc { background: #dcfce7; color: #166534; }
+    .b-drop { background: #fef3c7; color: #92400e; }
+    .table-scroll { max-height: 400px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; }
+    .earn-input {
+      width: 140px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      padding: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .kofi-btn {
+      display: inline-block;
+      margin: 10px 0 8px;
+      padding: 9px 18px;
+      background: #29abe0;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .kofi-btn:hover { background: #1f93c3; }
+    .disclaimer { font-size: 0.8rem; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>2027 Social Security PIA &amp; Family Maximum Calculator</h1>
+    <p class="subtitle">Standalone Primary Insurance Amount (PIA) &amp; Maximum Family Benefit Estimator (2027 Bend Points: $1,340 &amp; $8,077)</p>
+  </header>
+
+  <section class="card">
+    <h2>1. Benefit Type, Birth Date &amp; Eligibility Year</h2>
+    <div class="grid">
+      <div>
+        <label for="benefitType">Benefit Calculation Type</label>
+        <select id="benefitType" onchange="rebuildYears()">
+          <option value="retirement">Retirement / Survivor (35 Computation Years)</option>
+          <option value="ssdi">SSDI Disability (Age-Based Computation &amp; Dropout Years)</option>
+        </select>
+        <div class="help">Determines dropout year rules and family maximum formula</div>
+      </div>
+      <div>
+        <label for="dob">Worker's Date of Birth</label>
+        <input type="date" id="dob" value="1965-05-15" onchange="rebuildYears()" />
+        <div class="help" id="ageNote">Age-based elapsed &amp; dropout years calculated automatically</div>
+      </div>
+      <div>
+        <label for="eligDate">Eligibility / Disability Onset Date</label>
+        <input type="date" id="eligDate" value="2027-02-01" onchange="rebuildYears()" />
+        <div class="help">2027 PIA Bend Points: $1,340 &amp; $8,077 | 2026: $1,286 &amp; $7,749</div>
+      </div>
+      <div>
+        <label for="childCareDrop">Child-Care Dropout Years (SSDI Only)</label>
+        <input type="number" id="childCareDrop" value="0" min="0" max="3" step="1" oninput="calcPIA()" />
+        <div class="help">Up to 3 years with $0 earnings while caring for a child under age 3</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Year-by-Year Covered Earnings History</h2>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="loadSampleEarnings()">Load Sample Earnings</button>
+      <button class="btn-secondary" onclick="fillFlatEarnings()">Fill $55,000 Across All Years</button>
+      <button class="btn-secondary" onclick="clearEarnings()">Zero All Years</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th>SSA-Covered Earnings ($)</th>
+            <th>AWI Index Factor</th>
+            <th>Indexed Earnings ($)</th>
+            <th>Computation Status</th>
+          </tr>
+        </thead>
+        <tbody id="earningsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Calculated PIA &amp; Family Maximum Benefit</h2>
+    <div class="results-grid">
+      <div class="stat-box">
+        <div class="stat-label">Average Indexed Monthly Earnings (AIME)</div>
+        <div class="stat-value" id="resAime">$0.00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Estimated Monthly PIA</div>
+        <div class="stat-value green" id="resPia">$0.00</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Maximum Family Benefit</div>
+        <div class="stat-value" id="resFamMax">$0.00</div>
+      </div>
+    </div>
+
+    <table class="summary-table">
+      <tr><td>Computation Years Used (Divisor Months)</td><td id="rowCompYears">35 years (420 months)</td></tr>
+      <tr><td>Sum of Top Indexed Earnings Years</td><td id="rowTopSum">$0.00</td></tr>
+      <tr><td>90% of First PIA Bend Point</td><td id="rowBp1">$0.00</td></tr>
+      <tr><td>32% of AIME Between 1st &amp; 2nd Bend Points</td><td id="rowBp2">$0.00</td></tr>
+      <tr><td>15% of AIME Over 2nd Bend Point</td><td id="rowBp3">$0.00</td></tr>
+      <tr><td>Estimated Primary Insurance Amount (Rounded down to $0.10)</td><td id="rowPia">$0.00</td></tr>
+      <tr class="total-row"><td>Estimated Maximum Family Benefit (Rounded down to $0.10)</td><td id="rowFamMax">$0.00</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <div>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</div>
+    <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener">☕ Support on Ko-fi (Optional)</a>
+    <div class="disclaimer">Educational estimate based on official SSA bend points and indexing formulas (20 CFR 404.210–404.212 &amp; 404.403). Disability family maximum is capped at the lesser of 85% of AIME (not below 100% of PIA) or 150% of PIA.</div>
+  </footer>
+</div>
+
+<script>
+  // SSA National Average Wage Index (AWI) historical series (1985 - 2025)
+  const AWI = {
+    1985: 16822.51, 1986: 17321.82, 1987: 18426.51, 1988: 19334.04, 1989: 20099.55,
+    1990: 21027.98, 1991: 21811.60, 1992: 22935.42, 1993: 23132.67, 1994: 23753.53,
+    1995: 24705.66, 1996: 25913.90, 1997: 27426.00, 1998: 28861.44, 1999: 30469.84,
+    2000: 32154.82, 2001: 32921.92, 2002: 33252.09, 2003: 34064.95, 2004: 35648.55,
+    2005: 36952.94, 2006: 38651.41, 2007: 40405.48, 2008: 41334.97, 2009: 40711.61,
+    2010: 41673.83, 2011: 42979.61, 2012: 44321.67, 2013: 44888.16, 2014: 46481.52,
+    2015: 48098.63, 2016: 48642.15, 2017: 50321.89, 2018: 52145.80, 2019: 54099.99,
+    2020: 55628.60, 2021: 60575.07, 2022: 63795.13, 2023: 66621.80, 2024: 69846.57,
+    2025: 72800.33, 2026: 72800.33, 2027: 72800.33
+  };
+
+  // Historical & 2027 Bend Points: [pia1, pia2, fam1, fam2, fam3]
+  const BEND_POINTS = {
+    2022: [1024, 6172, 1308, 1889, 2463],
+    2023: [1115, 6721, 1425, 2056, 2682],
+    2024: [1174, 7078, 1500, 2166, 2825],
+    2025: [1226, 7391, 1567, 2262, 2950],
+    2026: [1286, 7749, 1643, 2371, 3093],
+    2027: [1340, 8077, 1712, 2471, 3223]
+  };
+
+  let earningsMap = {};
+
+  function fmt(n) {
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function floorDime(n) {
+    return Math.floor(n * 10 + 1e-9) / 10;
+  }
+
+  function getYearsRange() {
+    const dobVal = document.getElementById("dob").value || "1965-05-15";
+    const eligVal = document.getElementById("eligDate").value || "2027-02-01";
+    const birthYear = parseInt(dobVal.split("-")[0], 10);
+    const eligYear = parseInt(eligVal.split("-")[0], 10);
+    const startYear = Math.max(1985, birthYear + 18);
+    const endYear = Math.max(startYear, eligYear);
+    return { birthYear, eligYear, startYear, endYear };
+  }
+
+  function rebuildYears() {
+    const { startYear, endYear } = getYearsRange();
+    for (let y = startYear; y <= endYear; y++) {
+      if (earningsMap[y] === undefined) earningsMap[y] = 0;
+    }
+    calcPIA();
+  }
+
+  function loadSampleEarnings() {
+    const { startYear, endYear } = getYearsRange();
+    let base = 24000;
+    for (let y = startYear; y <= endYear; y++) {
+      if (y === endYear) {
+        earningsMap[y] = 0;
+      } else {
+        earningsMap[y] = Math.round(base);
+        base *= 1.035;
+      }
+    }
+    calcPIA();
+  }
+
+  function fillFlatEarnings() {
+    const { startYear, endYear } = getYearsRange();
+    for (let y = startYear; y <= endYear; y++) {
+      earningsMap[y] = y === endYear ? 0 : 55000;
+    }
+    calcPIA();
+  }
+
+  function clearEarnings() {
+    const { startYear, endYear } = getYearsRange();
+    for (let y = startYear; y <= endYear; y++) {
+      earningsMap[y] = 0;
+    }
+    calcPIA();
+  }
+
+  function onEarnChange(year, val) {
+    earningsMap[year] = Math.max(0, parseFloat(val) || 0);
+    calcPIA();
+  }
+
+  function calcPIA() {
+    const type = document.getElementById("benefitType").value;
+    const { birthYear, eligYear, startYear, endYear } = getYearsRange();
+    const childDrop = Math.min(3, Math.max(0, parseInt(document.getElementById("childCareDrop").value, 10) || 0));
+
+    // Indexing base year is 2 years prior to eligibility year (e.g., 2025 AWI for 2027 eligibility)
+    const indexBaseYear = Math.min(2025, Math.max(1985, eligYear - 2));
+    const baseAwi = AWI[indexBaseYear] || 72800.33;
+
+    let compYears = 35;
+    let dropoutYears = 5;
+
+    if (type === "ssdi") {
+      const ageAtElig = eligYear - birthYear;
+      const elapsed = Math.max(2, (eligYear - 1) - (birthYear + 21));
+      if (ageAtElig < 27) dropoutYears = 1;
+      else if (ageAtElig <= 31) dropoutYears = 2;
+      else if (ageAtElig <= 36) dropoutYears = 3;
+      else if (ageAtElig <= 41) dropoutYears = 4;
+      else dropoutYears = 5;
+
+      const totalDrop = Math.min(dropoutYears + childDrop, Math.max(0, elapsed - 2));
+      compYears = Math.max(2, elapsed - totalDrop);
+      document.getElementById("ageNote").textContent =
+        `SSDI age ${ageAtElig}: ${elapsed} elapsed years minus ${totalDrop} dropout years = ${compYears} computation years`;
+    } else {
+      compYears = 35;
+      document.getElementById("ageNote").textContent =
+        "Retirement/Survivor uses highest 35 indexed years (420 months)";
+    }
+
+    const rows = [];
+    for (let y = startYear; y <= endYear; y++) {
+      const raw = earningsMap[y] || 0;
+      const yearAwi = AWI[y] || baseAwi;
+      const factor = y >= indexBaseYear ? 1.0 : baseAwi / yearAwi;
+      const indexed = raw * factor;
+      rows.push({ year: y, raw, factor, indexed });
+    }
+
+    // Rank years by indexed earnings descending to identify top computation years
+    const ranked = [...rows].sort((a, b) => b.indexed - a.indexed || b.year - a.year);
+    const includedSet = new Set(ranked.slice(0, compYears).map(r => r.year));
+
+    const topSum = ranked.slice(0, compYears).reduce((acc, r) => acc + r.indexed, 0);
+    const divisorMonths = compYears * 12;
+    const aime = Math.floor(topSum / divisorMonths);
+
+    const bp = BEND_POINTS[eligYear] || BEND_POINTS[2027];
+    const [bp1, bp2, fbp1, fbp2, fbp3] = bp;
+
+    const part1 = 0.90 * Math.min(aime, bp1);
+    const part2 = 0.32 * Math.max(0, Math.min(aime, bp2) - bp1);
+    const part3 = 0.15 * Math.max(0, aime - bp2);
+    const pia = floorDime(part1 + part2 + part3);
+
+    let famMax = 0;
+    if (type === "ssdi") {
+      // SSDI Disability Family Maximum: lesser of 85% of AIME (not below 100% of PIA) or 150% of PIA
+      const eightyFiveAime = 0.85 * aime;
+      const oneFiftyPia = 1.50 * pia;
+      famMax = floorDime(Math.min(oneFiftyPia, Math.max(pia, eightyFiveAime)));
+    } else {
+      // Retirement / Survivor Family Maximum formula
+      const f1 = 1.50 * Math.min(pia, fbp1);
+      const f2 = 2.72 * Math.max(0, Math.min(pia, fbp2) - fbp1);
+      const f3 = 1.34 * Math.max(0, Math.min(pia, fbp3) - fbp2);
+      const f4 = 1.75 * Math.max(0, pia - fbp3);
+      famMax = floorDime(f1 + f2 + f3 + f4);
+    }
+
+    // Render table
+    const tbody = document.getElementById("earningsBody");
+    tbody.innerHTML = "";
+    rows.forEach(r => {
+      const isInc = includedSet.has(r.year);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${r.year}</strong></td>
+        <td><input class="earn-input" type="number" min="0" step="100" value="${r.raw}" onchange="onEarnChange(${r.year}, this.value)" /></td>
+        <td>${r.factor.toFixed(4)}</td>
+        <td>${fmt(r.indexed)}</td>
+        <td>${isInc ? '<span class="badge b-inc">Included</span>' : '<span class="badge b-drop">Dropped</span>'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById("resAime").textContent = fmt(aime);
+    document.getElementById("resPia").textContent = fmt(pia);
+    document.getElementById("resFamMax").textContent = fmt(famMax);
+
+    document.getElementById("rowCompYears").textContent = `${compYears} years (${divisorMonths} months)`;
+    document.getElementById("rowTopSum").textContent = fmt(topSum);
+    document.getElementById("rowBp1").textContent = fmt(part1);
+    document.getElementById("rowBp2").textContent = fmt(part2);
+    document.getElementById("rowBp3").textContent = fmt(part3);
+    document.getElementById("rowPia").textContent = fmt(pia);
+    document.getElementById("rowFamMax").textContent = fmt(famMax);
+  }
+
+  loadSampleEarnings();
+</script>
+</body>
+</html>
