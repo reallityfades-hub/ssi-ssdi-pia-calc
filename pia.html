@@ -510,4 +510,369 @@
       </div>
       <div class="grid-2" style="margin-top: 1rem;">
         <div>
-          <label for="spouseOwnBenefit
+          <label for="spouseOwnBenefit">Spouse's Own Monthly Benefit ($/mo)</label>
+          <input type="number" id="spouseOwnBenefit" inputmode="decimal" value="0" min="0" step="1" />
+          <span class="hint">Dual entitlement: pays own + excess auxiliary.</span>
+        </div>
+        <div>
+          <label for="spouseFactor">Spouse Age / Claiming Factor</label>
+          <select id="spouseFactor">
+            <option value="1">100% — Child-in-Care or FRA</option>
+            <option value="0.70">70% — Age 62</option>
+            <option value="0.75">75% — Age 63</option>
+            <option value="0.8333">83.33% — Age 64</option>
+            <option value="0.9167">91.67% — Age 65</option>
+          </select>
+        </div>
+      </div>
+
+      <table>
+        <tr><td>Available Family Pool (MFB minus Worker Benefit)</td><td class="num" id="auxPool">$0.00</td></tr>
+        <tr><td>Gross Auxiliary Claims Before Family Cap</td><td class="num" id="auxGross">$0.00</td></tr>
+        <tr><td>Family Cap Reduction Factor</td><td class="num" id="auxFactor">100.0%</td></tr>
+        <tr><td>Payable Auxiliary Total</td><td class="num" id="auxPayable">$0.00</td></tr>
+        <tr><td><strong>Total Combined Household Benefit on Record</strong></td><td class="num" id="auxTotalHh">$0.00</td></tr>
+      </table>
+    </div>
+
+    <div class="kofi-card">
+      <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
+    </div>
+
+    <div class="disclaimer">
+      Educational estimate based on SSA bend points (2000–2027), AWI (1951–2025), OASDI taxable maximums (1951–2027), SSDI 1-for-5 dropout rules (20 CFR 404.211), and SSA COLA compounding.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      window.addEventListener("error", function (e) {
+        var box = document.getElementById("earnings-rows");
+        if (box) {
+          box.innerHTML = '<div class="note-box">JS Error: ' + e.message + ' (line ' + e.lineno + ')</div>';
+        }
+      });
+
+      const BEND_POINTS = {
+        2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
+        2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785],
+        2019: [926, 5583],  2018: [895, 5397],  2017: [885, 5336],  2016: [856, 5157],
+        2015: [826, 4980],  2014: [816, 4917],  2013: [791, 4768],  2012: [767, 4624],
+        2011: [749, 4517],  2010: [761, 4586],  2009: [748, 4505],  2008: [711, 4288],
+        2007: [680, 4100],  2006: [656, 3955],  2005: [627, 3779],  2004: [612, 3689],
+        2003: [606, 3653],  2002: [592, 3567],  2001: [561, 3381],  2000: [531, 3202]
+      };
+
+      const COLAS = {
+        2000: 0.035, 2001: 0.026, 2002: 0.014, 2003: 0.021, 2004: 0.027,
+        2005: 0.041, 2006: 0.033, 2007: 0.023, 2008: 0.058, 2009: 0.000,
+        2010: 0.000, 2011: 0.036, 2012: 0.017, 2013: 0.015, 2014: 0.017,
+        2015: 0.000, 2016: 0.003, 2017: 0.020, 2018: 0.028, 2019: 0.016,
+        2020: 0.013, 2021: 0.059, 2022: 0.087, 2023: 0.032, 2024: 0.025,
+        2025: 0.028, 2026: 0.028
+      };
+
+      const AWI = {
+        1951: 2799.16,  1952: 2973.32,  1953: 3139.44,  1954: 3155.64,  1955: 3301.44,
+        1956: 3532.36,  1957: 3641.72,  1958: 3673.80,  1959: 3855.80,  1960: 4007.12,
+        1961: 4086.76,  1962: 4291.40,  1963: 4396.64,  1964: 4576.32,  1965: 4658.72,
+        1966: 4938.36,  1967: 5213.44,  1968: 5571.76,  1969: 5893.76,  1970: 6186.24,
+        1971: 6497.08,  1972: 7133.80,  1973: 7580.16,  1974: 8030.76,  1975: 8630.92,
+        1976: 9226.48,  1977: 9779.44,  1978: 10556.03, 1979: 11479.46, 1980: 12513.46,
+        1981: 13773.10, 1982: 14531.34, 1983: 15239.24, 1984: 16135.07, 1985: 16822.51,
+        1986: 17321.82, 1987: 18426.51, 1988: 19334.04, 1989: 20099.55, 1990: 21027.98,
+        1991: 21811.60, 1992: 22935.42, 1993: 23132.67, 1994: 23753.53, 1995: 24705.66,
+        1996: 25913.90, 1997: 27426.00, 1998: 28861.44, 1999: 30469.84, 2000: 32154.82,
+        2001: 32921.92, 2002: 33252.09, 2003: 34064.95, 2004: 35648.55, 2005: 36952.94,
+        2006: 38651.41, 2007: 40405.48, 2008: 41334.97, 2009: 40711.61, 2010: 41673.83,
+        2011: 42979.61, 2012: 44321.67, 2013: 44888.16, 2014: 46481.52, 2015: 48098.63,
+        2016: 48642.15, 2017: 50321.89, 2018: 52145.80, 2019: 54099.99, 2020: 55628.60,
+        2021: 60575.07, 2022: 63795.13, 2023: 66621.80, 2024: 69846.57, 2025: 72800.33
+      };
+
+      const TAX_MAX = {
+        1951: 3600,   1952: 3600,   1953: 3600,   1954: 3600,   1955: 4200,
+        1956: 4200,   1957: 4200,   1958: 4200,   1959: 4800,   1960: 4800,
+        1961: 4800,   1962: 4800,   1963: 4800,   1964: 4800,   1965: 4800,
+        1966: 6600,   1967: 6600,   1968: 7800,   1969: 7800,   1970: 7800,
+        1971: 7800,   1972: 9000,   1973: 10800,  1974: 13200,  1975: 14100,
+        1976: 15300,  1977: 16500,  1978: 17700,  1979: 22900,  1980: 25900,
+        1981: 29700,  1982: 32400,  1983: 35700,  1984: 37800,  1985: 39600,
+        1986: 42000,  1987: 43800,  1988: 45000,  1989: 48000,  1990: 51300,
+        1991: 53400,  1992: 55500,  1993: 57600,  1994: 60600,  1995: 61200,
+        1996: 62700,  1997: 65400,  1998: 68400,  1999: 72600,  2000: 76200,
+        2001: 80400,  2002: 84900,  2003: 87000,  2004: 87900,  2005: 90000,
+        2006: 94200,  2007: 97500,  2008: 102000, 2009: 106800, 2010: 106800,
+        2011: 106800, 2012: 110100, 2013: 113700, 2014: 117000, 2015: 118500,
+        2016: 118500, 2017: 127200, 2018: 128400, 2019: 132900, 2020: 137700,
+        2021: 142800, 2022: 147000, 2023: 160200, 2024: 168600, 2025: 176100,
+        2026: 184500, 2027: 192300
+      };
+
+      var mode = "full";
+      var indexingYearTouched = false;
+
+      function $(id) { return document.getElementById(id); }
+      function fmt(n) { return "$" + Number(n || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      function truncDime(n) { return Math.floor(n * 10 + 1e-9) / 10; }
+
+      function populateOnsetYears() {
+        var sel = $("onsetYear");
+        if (!sel) return;
+        sel.innerHTML = "";
+        Object.keys(BEND_POINTS).sort(function (a, b) { return Number(b) - Number(a); }).forEach(function (yr) {
+          var opt = document.createElement("option");
+          opt.value = yr;
+          opt.textContent = yr + " ($" + BEND_POINTS[yr][0].toLocaleString() + " & $" + BEND_POINTS[yr][1].toLocaleString() + " Bend Points)";
+          sel.appendChild(opt);
+        });
+        sel.value = "2026";
+        if ($("indexingYear")) $("indexingYear").value = "2024";
+      }
+
+      function addYearRow(year, raw) {
+        var container = $("earnings-rows");
+        if (!container) return;
+
+        var nextYear = year;
+        if (nextYear === undefined || nextYear === "" || isNaN(Number(nextYear))) {
+          var existingYears = Array.prototype.slice.call(container.querySelectorAll(".field-year"))
+            .map(function (el) { return parseInt(el.value, 10); })
+            .filter(function (n) { return !isNaN(n); });
+          nextYear = existingYears.length ? Math.max.apply(null, existingYears) + 1 : 2024;
+        }
+
+        var row = document.createElement("div");
+        row.className = "earnings-row";
+
+        var yearInput = document.createElement("input");
+        yearInput.type = "number";
+        yearInput.className = "field-year";
+        yearInput.setAttribute("inputmode", "numeric");
+        yearInput.placeholder = "Year";
+        yearInput.min = "1951";
+        yearInput.max = "2027";
+        yearInput.value = String(nextYear);
+        yearInput.addEventListener("input", calcPIA);
+
+        var rawInput = document.createElement("input");
+        rawInput.type = "number";
+        rawInput.className = "field-earnings";
+        rawInput.setAttribute("inputmode", "decimal");
+        rawInput.placeholder = "Raw $";
+        rawInput.min = "0";
+        rawInput.step = "1";
+        rawInput.value = (raw === undefined || raw === null) ? "" : String(raw);
+        rawInput.addEventListener("input", calcPIA);
+
+        var cappedCell = document.createElement("div");
+        cappedCell.className = "num-cell capped-cell";
+        cappedCell.textContent = "$0";
+
+        var indexedCell = document.createElement("div");
+        indexedCell.className = "num-cell indexed-cell";
+        indexedCell.innerHTML = "<strong>$0</strong>";
+
+        var removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn-remove";
+        removeBtn.setAttribute("aria-label", "Remove year");
+        removeBtn.innerHTML = "&times;";
+        removeBtn.addEventListener("click", function () {
+          row.remove();
+          calcPIA();
+        });
+
+        row.appendChild(yearInput);
+        row.appendChild(rawInput);
+        row.appendChild(cappedCell);
+        row.appendChild(indexedCell);
+        row.appendChild(removeBtn);
+        container.appendChild(row);
+      }
+
+      function clearYearRows() {
+        var c = $("earnings-rows");
+        if (c) c.innerHTML = "";
+        calcPIA();
+      }
+
+      function autofillYears() {
+        var birthYear = parseInt($("birthYear").value, 10);
+        var onsetYear = parseInt($("onsetYear").value, 10);
+        if (!birthYear || !onsetYear || onsetYear <= birthYear + 15) return;
+
+        var container = $("earnings-rows");
+        var existing = {};
+        Array.prototype.forEach.call(container.querySelectorAll(".earnings-row"), function (r) {
+          var y = parseInt(r.querySelector(".field-year").value, 10);
+          if (y) existing[y] = r.querySelector(".field-earnings").value;
+        });
+
+        container.innerHTML = "";
+        for (var y = Math.max(1951, birthYear + 22); y <= Math.min(2027, onsetYear - 1); y++) {
+          addYearRow(y, existing[y] !== undefined ? existing[y] : "");
+        }
+        calcPIA();
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        var isFull = mode === "full";
+        if ($("tab-full")) $("tab-full").classList.toggle("active", isFull);
+        if ($("tab-quick")) $("tab-quick").classList.toggle("active", !isFull);
+        if ($("fullEarningsCard")) $("fullEarningsCard").classList.toggle("hidden", !isFull);
+        if ($("quickAimeWrap")) $("quickAimeWrap").classList.toggle("hidden", isFull);
+        calcPIA();
+      }
+
+      function calcPIA() {
+        var onsetYear = parseInt($("onsetYear").value, 10) || 2026;
+        var indexingYear = parseInt($("indexingYear").value, 10) || (onsetYear - 2);
+        var bpPair = BEND_POINTS[onsetYear] || BEND_POINTS[2026];
+        var bp1 = bpPair[0];
+        var bp2 = bpPair[1];
+
+        var aime = 0;
+        var yearsText = "—";
+
+        if (mode === "quick") {
+          aime = Math.max(0, Math.floor(parseFloat($("manualAime").value) || 0));
+        } else {
+          var birthYear = parseInt($("birthYear").value, 10) || 1984;
+          var childCare = Math.min(3, Math.max(0, parseInt($("childCareDropout").value, 10) || 0));
+          var elapsedYears = Math.max(2, (onsetYear - 1) - (birthYear + 21));
+          var regDropout = Math.min(5, Math.floor(elapsedYears / 5));
+          var totalDropout = Math.min(Math.max(0, elapsedYears - 2), regDropout + childCare);
+          var compYears = Math.max(2, elapsedYears - totalDropout);
+
+          var indexedList = [];
+          Array.prototype.forEach.call(document.querySelectorAll("#earnings-rows .earnings-row"), function (row) {
+            var y = parseInt(row.querySelector(".field-year").value, 10);
+            var raw = Math.max(0, parseFloat(row.querySelector(".field-earnings").value) || 0);
+            var cappedCell = row.querySelector(".capped-cell");
+            var indexedCell = row.querySelector(".indexed-cell");
+
+            if (!y) {
+              cappedCell.textContent = "—";
+              indexedCell.innerHTML = "<strong>—</strong>";
+              return;
+            }
+
+            var cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : Infinity;
+            var capped = Math.min(raw, cap);
+            var indexed = (y < indexingYear && AWI[y] && AWI[indexingYear])
+              ? capped * (AWI[indexingYear] / AWI[y])
+              : capped;
+
+            cappedCell.textContent = "$" + Math.round(capped).toLocaleString();
+            indexedCell.innerHTML = "<strong>Indexed: $" + Math.round(indexed).toLocaleString() + "</strong>";
+            indexedList.push(indexed);
+          });
+
+          indexedList.sort(function (a, b) { return b - a; });
+          var sumTop = 0;
+          for (var i = 0; i < compYears; i++) sumTop += indexedList[i] || 0;
+          aime = Math.floor(sumTop / (compYears * 12));
+          yearsText = elapsedYears + " elapsed / " + totalDropout + " dropout / " + compYears + " comp yrs";
+        }
+
+        var part1 = Math.min(aime, bp1) * 0.90;
+        var part2 = Math.max(0, Math.min(aime, bp2) - bp1) * 0.32;
+        var part3 = Math.max(0, aime - bp2) * 0.15;
+        var basePia = truncDime(part1 + part2 + part3);
+        var baseMfb = Math.max(basePia, Math.min(basePia * 1.5, Math.max(basePia, truncDime(aime * 0.85))));
+
+        var colaMult = 1;
+        for (var y = onsetYear; y <= 2026; y++) if (COLAS[y]) colaMult *= (1 + COLAS[y]);
+        var colaPia = truncDime(basePia * colaMult);
+        var mfb = truncDime(baseMfb * colaMult);
+        var finalCheck = Math.floor(colaPia);
+
+        $("outFinal").textContent = fmt(finalCheck);
+        $("outSub").textContent = "Base PIA: " + fmt(basePia) + " • AIME: $" + aime.toLocaleString() + " • Est. MFB: " + fmt(mfb);
+        $("tblYears").textContent = yearsText;
+        $("tblAime").textContent = "$" + aime.toLocaleString();
+        $("tblBp1Label").textContent = "90% of First Bend Point ($" + bp1.toLocaleString() + ")";
+        $("tblBp1").textContent = fmt(part1);
+        $("tblBp2Label").textContent = "32% Between $" + bp1.toLocaleString() + " and $" + bp2.toLocaleString();
+        $("tblBp2").textContent = fmt(part2);
+        $("tblBp3Label").textContent = "15% Over $" + bp2.toLocaleString();
+        $("tblBp3").textContent = fmt(part3);
+        $("tblBasePia").textContent = fmt(basePia);
+        $("tblCola").textContent = colaMult.toFixed(4) + "x (+" + ((colaMult - 1) * 100).toFixed(1) + "%)";
+        $("tblFinal").textContent = fmt(finalCheck);
+
+        var spouses = Math.max(0, parseInt($("auxSpouses").value, 10) || 0);
+        var children = Math.max(0, parseInt($("auxChildren").value, 10) || 0);
+        var divorced = Math.max(0, parseInt($("divorcedSpouses").value, 10) || 0);
+        var spouseOwn = Math.max(0, parseFloat($("spouseOwnBenefit").value) || 0);
+        var spouseFactor = parseFloat($("spouseFactor").value) || 1;
+
+        var familyPool = Math.max(0, mfb - finalCheck);
+        var grossAux = (spouses * colaPia * 0.5 * spouseFactor) + (children * colaPia * 0.5);
+        var capFactor = (grossAux > familyPool && grossAux > 0) ? (familyPool / grossAux) : 1;
+
+        var payableAux = children * Math.floor(colaPia * 0.5 * capFactor);
+        if (spouses > 0) {
+          var cappedSpouse = Math.floor(colaPia * 0.5 * spouseFactor * capFactor);
+          payableAux += Math.max(0, cappedSpouse - spouseOwn);
+        }
+        var divorcedPayable = divorced * Math.floor(colaPia * 0.5 * spouseFactor);
+
+        $("auxPool").textContent = fmt(familyPool);
+        $("auxGross").textContent = fmt(grossAux);
+        $("auxFactor").textContent = (capFactor * 100).toFixed(1) + "%";
+        $("auxPayable").textContent = fmt(payableAux + divorcedPayable);
+        $("auxTotalHh").textContent = fmt(finalCheck + payableAux);
+      }
+
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest("button") : null;
+        if (!btn) return;
+        if (btn.id === "btnAddYear") { addYearRow(); calcPIA(); }
+        else if (btn.id === "btnClearYears") { clearYearRows(); }
+        else if (btn.id === "btnAutofill") { autofillYears(); }
+        else if (btn.id === "tab-full") { setMode("full"); }
+        else if (btn.id === "tab-quick") { setMode("quick"); }
+      });
+
+      function init() {
+        populateOnsetYears();
+        if ($("onsetYear")) {
+          $("onsetYear").addEventListener("change", function () {
+            if (!indexingYearTouched && $("indexingYear")) {
+              $("indexingYear").value = String((parseInt($("onsetYear").value, 10) || 2026) - 2);
+            }
+            calcPIA();
+          });
+        }
+        if ($("indexingYear")) {
+          $("indexingYear").addEventListener("input", function () {
+            indexingYearTouched = true;
+            calcPIA();
+          });
+        }
+        ["manualAime", "birthYear", "childCareDropout", "auxSpouses", "auxChildren", "divorcedSpouses", "spouseOwnBenefit", "spouseFactor"]
+          .forEach(function (id) {
+            var el = $(id);
+            if (!el) return;
+            el.addEventListener("input", calcPIA);
+            el.addEventListener("change", calcPIA);
+          });
+
+        [[2018, 42000], [2019, 45500], [2020, 48000], [2021, 51000], [2022, 39500], [2023, 44000], [2024, 46200], [2025, 49000]]
+          .forEach(function (pair) { addYearRow(pair[0], pair[1]); });
+        setMode("full");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
