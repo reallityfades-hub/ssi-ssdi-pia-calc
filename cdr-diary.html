@@ -275,6 +275,12 @@
       border-color: #fcd34d;
     }
 
+    .badge-pill.high {
+      background: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
     .hidden {
       display: none;
     }
@@ -462,6 +468,42 @@
         </div>
       </div>
 
+      <details id="impCodeDetails" style="margin-top: 1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); padding: 0.7rem 0.9rem;">
+        <summary style="cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--primary); list-style: revert;">
+          Optional: Look up an impairment code (collapsed)
+        </summary>
+        <div class="hint" style="margin-bottom: 0.75rem;">
+          Only needed if you already have a code from an SSA-831 or notice—it won't change the core diary math.
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="impCodeSelect">SSA Impairment Code (SSA-831 / Notice)</label>
+            <select id="impCodeSelect" onchange="syncImpCodeInput(); renderCdr();">
+              <option value="">Don't know / skip</option>
+              <option value="2960">2960 — Depressive / bipolar disorders</option>
+              <option value="2970">2970 — Anxiety / OCD / trauma disorders</option>
+              <option value="2920">2920 — Schizophrenia / psychotic disorders</option>
+              <option value="3420">3420 — Epilepsy / seizure disorder</option>
+              <option value="3460">3460 — Multiple sclerosis (MS)</option>
+              <option value="3470">3470 — Parkinson's disease</option>
+              <option value="4250">4250 — Chronic heart failure / cardiomyopathy</option>
+              <option value="5060">5060 — Chronic obstructive pulmonary disease (COPD)</option>
+              <option value="6520">6520 — Chronic kidney disease / ESRD</option>
+              <option value="7120">7120 — Spinal / back disorders</option>
+              <option value="7140">7140 — Inflammatory arthritis / autoimmune</option>
+              <option value="1820">1820 — Malignant neoplastic diseases (cancer)</option>
+              <option value="CUSTOM">Other / enter 4-digit code manually</option>
+            </select>
+            <span class="hint">Optional — helps give context if you already have a code.</span>
+          </div>
+          <div id="customImpWrap" class="hidden">
+            <label for="impCodeCustom">Custom Impairment Code</label>
+            <input type="text" id="impCodeCustom" maxlength="8" placeholder="e.g., 3140 or 6520" oninput="renderCdr()" style="width:100%;padding:0.55rem 0.75rem;border:1px solid #cbd5e1;border-radius:6px;font-size:0.95rem;">
+            <span class="hint">Enter the code from your SSA-831, award summary, or representative notes.</span>
+          </div>
+        </div>
+      </details>
+
       <div class="grid-2" style="margin-top: 1rem;">
         <div>
           <label for="priorCdrs">Prior Medical CDRs Completed</label>
@@ -487,24 +529,24 @@
         <label class="check-row" for="multipleImpairmentsCheck">
           <input type="checkbox" id="multipleImpairmentsCheck" onchange="renderCdr()">
           <span>
-            <strong>Multiple severe impairments</strong>
-            <span class="hint">Counts toward the 49½+ longevity / low-cessation check.</span>
+            <strong>More than one major health condition</strong>
+            <span class="hint">You have 2 or more serious physical or mental conditions that limit what you can do day to day (for example, a heart condition plus severe depression, or arthritis plus neuropathy).</span>
           </span>
         </label>
 
         <label class="check-row" for="blindCheck">
           <input type="checkbox" id="blindCheck" onchange="renderCdr()">
           <span>
-            <strong>Statutory blindness applies</strong>
-            <span class="hint">Title XVI blindness has a special age-64½ MIE rule if improvement is expected.</span>
+            <strong>You meet Social Security's legal definition of blindness</strong>
+            <span class="hint">Your award notice or doctor says you are "statutorily blind" (severe vision loss in your better eye). For SSI, this has a special rule if vision might improve before age 64½.</span>
           </span>
         </label>
 
         <label class="check-row" for="expectedRecoveryCheck">
           <input type="checkbox" id="expectedRecoveryCheck" onchange="renderCdr()">
           <span>
-            <strong>Recovery / remission almost certain</strong>
-            <span class="hint">e.g., scheduled surgery, certain cancers, or acute fractures (up to age 59½).</span>
+            <strong>Your condition is very likely to heal or go into remission</strong>
+            <span class="hint">For example, you are waiting on surgery, healing from a major broken bone, or treating a short-term condition expected to clear up (can apply up to age 59½).</span>
           </span>
         </label>
       </div>
@@ -541,6 +583,14 @@
           <tr>
             <td><strong>Policy Flags Triggered</strong></td>
             <td id="outFlags">None yet — enter your age, diary type, or entitlement month.</td>
+          </tr>
+          <tr>
+            <td><strong>Impairment Code Context</strong></td>
+            <td id="outImpCode">Not provided (optional).</td>
+          </tr>
+          <tr>
+            <td><strong>Estimated CDR Profile</strong></td>
+            <td id="outProfile">Low — typically more likely to see a short mailer (SSA-455) or deferral if routine.</td>
           </tr>
           <tr>
             <td><strong>Mailer / Next-Step Context</strong></td>
@@ -697,6 +747,85 @@
       return { diary: "MIP", spanMonths: 35, label: "Estimated: MIP (Default 3 yrs)" };
     }
 
+    const IMP_CODE_MAP = {
+      "2960": { name: "Depressive / bipolar disorders", hint: "Mood disorders vary widely in diary length; symptom stability and functional limits drive review timing." },
+      "2970": { name: "Anxiety / OCD / trauma disorders", hint: "Often reviewed on MIP or MIE depending on treatment response and duration." },
+      "2920": { name: "Schizophrenia / psychotic disorders", hint: "Frequently carries longer review intervals when chronic, though unscheduled reviews can still occur." },
+      "3420": { name: "Epilepsy / seizure disorder", hint: "Review timing often tracks seizure frequency, medication changes, and compliance." },
+      "3460": { name: "Multiple sclerosis (MS)", hint: "Progressive or relapsing patterns influence whether MIP or MINE is used." },
+      "3470": { name: "Parkinson's disease", hint: "Progressive neurological conditions often align with longer review cycles as age advances." },
+      "4250": { name: "Chronic heart failure / cardiomyopathy", hint: "Cardiology records and ejection-fraction trends matter most at review." },
+      "5060": { name: "COPD / chronic lung disease", hint: "Pulmonary function tests and flare-up history are key for CDRs." },
+      "6520": { name: "Chronic kidney disease / ESRD", hint: "Dialysis/transplant status can affect both medical and work-related review rules." },
+      "7120": { name: "Spinal / back disorders", hint: "Imaging, specialist notes, and persistent functional limits guide medical improvement checks." },
+      "7140": { name: "Inflammatory arthritis / autoimmune", hint: "Flare frequency and DMARD/biologic response help frame expectations." },
+      "1820": { name: "Malignant neoplastic diseases (cancer)", hint: "Treatment phase and remission outlook heavily influence short-term vs. longer diaries." }
+    };
+
+    function syncImpCodeInput() {
+      const sel = document.getElementById("impCodeSelect").value;
+      document.getElementById("customImpWrap").classList.toggle("hidden", sel !== "CUSTOM");
+    }
+
+    function getActiveImpCode() {
+      const sel = document.getElementById("impCodeSelect").value;
+      if (sel === "CUSTOM") {
+        return document.getElementById("impCodeCustom").value.trim();
+      }
+      return sel;
+    }
+
+    function computeCdrProfile({ program, diary, effectiveMatAge, yearsOnRolls, priorCdrs, multiImpairments, recovery, blind, mailer }) {
+      let score = 0;
+
+      if (diary === "MIE") score += 3;
+      else if (diary === "MIP") score += 2;
+      else if (diary === "MINE") score += 0;
+      else if (diary === "VOC") score += 2;
+      else if (diary === "TWP") score += 1;
+      else score += 1;
+
+      if (recovery) score += 3;
+      if (program === "SSI_CHILD") score += 1;
+      if (program === "SSI_ADULT" && blind && diary === "MIE") score += 1;
+
+      if (effectiveMatAge !== null && !Number.isNaN(effectiveMatAge)) {
+        if (effectiveMatAge >= 54.5 && !recovery) score -= 2;
+        else if (effectiveMatAge >= 49.5) score -= 1;
+      }
+
+      if (yearsOnRolls !== null && yearsOnRolls >= 7) score -= 1;
+      if (multiImpairments) score -= 1;
+      if (priorCdrs >= 2) score -= 2;
+      else if (priorCdrs === 1) score -= 1;
+
+      if (mailer === "ssa454") score += 1;
+      else if (mailer === "deferral") score -= 1;
+
+      if (score >= 3) {
+        return {
+          level: "High",
+          pillClass: "high",
+          summary: "High — more likely to draw a full medical CDR (SSA-454-BK) rather than a short mailer.",
+          detail: "Educational estimate (SSA's actual profiling model is internal). Watch closely for mailers and keep specialist records current."
+        };
+      }
+      if (score >= 1) {
+        return {
+          level: "Medium",
+          pillClass: "warn",
+          summary: "Medium — could go either way (SSA-455 mailer first, or a full SSA-454-BK review).",
+          detail: "Educational estimate. Returning any SSA-455 mailer promptly and keeping steady care helps clarify your status."
+        };
+      }
+      return {
+        level: "Low",
+        pillClass: "ok",
+        summary: "Low — generally more likely to see a short mailer (SSA-455) or deferral if no red flags appear.",
+        detail: "Educational estimate based on diary type, longevity, and age flags. Unscheduled reviews can still happen if work or medical issues arise."
+      };
+    }
+
     function renderCdr() {
       const program = document.getElementById("program").value;
       const mieMonths = Math.max(6, Math.min(35, Number(document.getElementById("mieMonths").value) || 18));
@@ -816,7 +945,7 @@
         } else if (effectiveMatAge >= 49.5) {
           const longevityHits = [];
           if (yearsOnRolls !== null && yearsOnRolls >= 7) longevityHits.push("7+ years on the rolls");
-          if (multiImpairments) longevityHits.push("multiple severe impairments");
+          if (multiImpairments) longevityHits.push("more than one major health condition");
           if (priorCdrs >= 2) longevityHits.push("multiple prior CDRs");
           if (longevityHits.length > 0) {
             flags.push('<span class="badge-pill ok">49½+ Low-Cessation Profile</span>');
@@ -850,6 +979,28 @@
       document.getElementById("outFlags").innerHTML = flags.length
         ? flags.join(" ")
         : "No special age/longevity flags triggered with current inputs.";
+      const impCode = getActiveImpCode();
+      let impText = "Not provided (optional).";
+      if (impCode) {
+        const known = IMP_CODE_MAP[impCode];
+        impText = known
+          ? "Code " + impCode + " — " + known.name + ". " + known.hint
+          : "Code " + impCode + " (custom/unlisted — confirm exact category on your SSA-831 or BPQY).";
+      }
+      document.getElementById("outImpCode").textContent = impText;
+      const profile = computeCdrProfile({
+        program,
+        diary,
+        effectiveMatAge,
+        yearsOnRolls,
+        priorCdrs,
+        multiImpairments,
+        recovery,
+        blind,
+        mailer
+      });
+      flags.unshift('<span class="badge-pill ' + profile.pillClass + '">Profile: ' + profile.level + '</span>');
+      document.getElementById("outProfile").textContent = profile.summary + " " + profile.detail;
       document.getElementById("outMailer").textContent = mailerText;
 
       const narEl = document.getElementById("outNarrative");
@@ -867,6 +1018,8 @@
         "SSA-831 Maturity Date: " + document.getElementById("outMaturity").textContent,
         "Estimated Age at Maturity: " + document.getElementById("outAgeMaturity").textContent,
         "Time on the Rolls: " + document.getElementById("outRolls").textContent,
+        "Estimated CDR Profile: " + document.getElementById("outProfile").textContent,
+        "Impairment Code: " + document.getElementById("outImpCode").textContent,
         "Mailer Context: " + document.getElementById("outMailer").textContent,
         "Notes: " + (document.getElementById("outNarrative").textContent.trim() || document.getElementById("outCadence").textContent),
         "",
@@ -888,6 +1041,11 @@
       document.getElementById("lastCdrMonth").value = "";
       document.getElementById("entitlementMonth").value = "";
       document.getElementById("age").value = "";
+      document.getElementById("impCodeSelect").value = "";
+      document.getElementById("impCodeCustom").value = "";
+      syncImpCodeInput();
+      const impDetails = document.getElementById("impCodeDetails");
+      if (impDetails) impDetails.open = false;
       document.getElementById("priorCdrs").value = "0";
       document.getElementById("lastMailer").value = "none";
       document.getElementById("multipleImpairmentsCheck").checked = false;
