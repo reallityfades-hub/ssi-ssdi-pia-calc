@@ -455,9 +455,9 @@
           <span class="hint" style="margin:0;">Each year is capped at the OASDI taxable max and wage-indexed.</span>
         </div>
         <div class="earnings-actions">
-          <button type="button" class="btn-secondary" onclick="autofillYears()">Auto-Fill Years</button>
-          <button type="button" class="btn-secondary" onclick="addYearRow()">+ Add Year</button>
-          <button type="button" class="btn-secondary" onclick="clearYearRows()">Clear All</button>
+          <button type="button" class="btn-secondary" id="btnAutofill">Auto-Fill Years</button>
+          <button type="button" class="btn-secondary" id="btnAddYear">+ Add Year</button>
+          <button type="button" class="btn-secondary" id="btnClearYears">Clear All</button>
         </div>
       </div>
 
@@ -631,14 +631,206 @@
 
     function addYearRow(year, raw) {
       const container = document.getElementById("earnings-rows");
-      if (year === undefined) {
-        const last = container.querySelector(".earnings-row:last-child .field-year");
-        year = last && last.value ? parseInt(last.value, 10) + 1 : 2024;
+      if (!container) return;
+
+      let nextYear = year;
+      if (nextYear === undefined || nextYear === "" || Number.isNaN(Number(nextYear))) {
+        const years = Array.from(container.querySelectorAll(".field-year"))
+          .map((el) => parseInt(el.value, 10))
+          .filter((n) => !Number.isNaN(n));
+        nextYear = years.length ? Math.max(...years) + 1 : 2024;
       }
-      if (raw === undefined) raw = "";
 
       const row = document.createElement("div");
       row.className = "earnings-row";
-      row.innerHTML =
-        '<input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2030" value="' + year + '" oninput="calcPIA()" />' +
-        '<input type="number" class="field-
+
+      const yearInput = document.createElement("input");
+      yearInput.type = "number";
+      yearInput.className = "field-year";
+      yearInput.inputMode = "numeric";
+      yearInput.placeholder = "Year";
+      yearInput.min = "1951";
+      yearInput.max = "2035";
+      yearInput.value = String(nextYear);
+      yearInput.addEventListener("input", calcPIA);
+
+      const rawInput = document.createElement("input");
+      rawInput.type = "number";
+      rawInput.className = "field-earnings";
+      rawInput.inputMode = "decimal";
+      rawInput.placeholder = "Raw $";
+      rawInput.min = "0";
+      rawInput.step = "1";
+      rawInput.value = raw === undefined || raw === null ? "" : String(raw);
+      rawInput.addEventListener("input", calcPIA);
+
+      const cappedCell = document.createElement("div");
+      cappedCell.className = "num-cell capped-cell";
+      cappedCell.textContent = "$0";
+
+      const indexedCell = document.createElement("div");
+      indexedCell.className = "num-cell indexed-cell";
+      indexedCell.innerHTML = "<strong>$0</strong>";
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "btn-remove";
+      removeBtn.setAttribute("aria-label", "Remove year");
+      removeBtn.innerHTML = "&times;";
+      removeBtn.addEventListener("click", () => {
+        row.remove();
+        calcPIA();
+      });
+
+      row.append(yearInput, rawInput, cappedCell, indexedCell, removeBtn);
+      container.appendChild(row);
+    }
+
+    function clearYearRows() {
+      document.getElementById("earnings-rows").innerHTML = "";
+      calcPIA();
+    }
+
+    function autofillYears() {
+      const birthYear = parseInt(document.getElementById("birthYear").value, 10);
+      const onsetYear = parseInt(document.getElementById("onsetYear").value, 10);
+      if (!birthYear || !onsetYear || onsetYear <= birthYear + 15) return;
+
+      const container = document.getElementById("earnings-rows");
+      const existing = {};
+      container.querySelectorAll(".earnings-row").forEach((r) => {
+        const y = parseInt(r.querySelector(".field-year").value, 10);
+        if (y) existing[y] = r.querySelector(".field-earnings").value;
+      });
+
+      container.innerHTML = "";
+      for (let y = birthYear + 22; y <= onsetYear - 1; y++) {
+        addYearRow(y, existing[y] !== undefined ? existing[y] : "");
+      }
+      calcPIA();
+    }
+
+    function calcPIA() {
+      const onsetYear = parseInt(document.getElementById("onsetYear").value, 10) || 2026;
+      const indexingYear = onsetYear - 2;
+      document.getElementById("indexingYearDisplay").value = String(indexingYear);
+
+      const bp = BEND_POINTS[onsetYear] || BEND_POINTS[2026];
+      const bp1 = bp[0];
+      const bp2 = bp[1];
+
+      let aime = 0;
+      let yearsText = "—";
+
+      if (mode === "quick") {
+        aime = Math.max(0, Math.floor(parseFloat(document.getElementById("manualAime").value) || 0));
+      } else {
+        const birthYear = parseInt(document.getElementById("birthYear").value, 10) || 1984;
+        const childCare = Math.min(3, Math.max(0, parseInt(document.getElementById("childCareDropout").value, 10) || 0));
+        const elapsedYears = Math.max(2, (onsetYear - 1) - (birthYear + 21));
+        const regDropout = Math.min(5, Math.floor(elapsedYears / 5));
+        const totalDropout = Math.min(Math.max(0, elapsedYears - 2), regDropout + childCare);
+        const compYears = Math.max(2, elapsedYears - totalDropout);
+
+        const indexedList = [];
+        document.querySelectorAll("#earnings-rows .earnings-row").forEach((row) => {
+          const y = parseInt(row.querySelector(".field-year").value, 10);
+          const raw = Math.max(0, parseFloat(row.querySelector(".field-earnings").value) || 0);
+          const cappedCell = row.querySelector(".capped-cell");
+          const indexedCell = row.querySelector(".indexed-cell");
+
+          if (!y) {
+            cappedCell.textContent = "—";
+            indexedCell.innerHTML = "<strong>—</strong>";
+            return;
+          }
+
+          const cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : Infinity;
+          const capped = Math.min(raw, cap);
+          const indexed = (y < indexingYear && AWI[y] && AWI[indexingYear])
+            ? capped * (AWI[indexingYear] / AWI[y])
+            : capped;
+
+          cappedCell.textContent = "$" + Math.round(capped).toLocaleString();
+          indexedCell.innerHTML = "<strong>Indexed: $" + Math.round(indexed).toLocaleString() + "</strong>";
+          indexedList.push(indexed);
+        });
+
+        indexedList.sort((a, b) => b - a);
+        let sumTop = 0;
+        for (let i = 0; i < compYears; i++) {
+          sumTop += indexedList[i] || 0;
+        }
+        aime = Math.floor(sumTop / (compYears * 12));
+        yearsText = elapsedYears + " elapsed / " + totalDropout + " dropout / " + compYears + " comp yrs";
+      }
+
+      const part1 = Math.min(aime, bp1) * 0.90;
+      const part2 = Math.max(0, Math.min(aime, bp2) - bp1) * 0.32;
+      const part3 = Math.max(0, aime - bp2) * 0.15;
+      const basePia = truncDime(part1 + part2 + part3);
+
+      let colaMult = 1;
+      for (let y = onsetYear; y <= 2026; y++) {
+        if (COLAS[y]) colaMult *= (1 + COLAS[y]);
+      }
+      const colaPia = truncDime(basePia * colaMult);
+      const finalCheck = Math.floor(colaPia);
+      const mfb = Math.max(colaPia, Math.min(colaPia * 1.5, Math.max(colaPia, truncDime(aime * 0.85 * colaMult))));
+
+      document.getElementById("outFinal").textContent = fmt(finalCheck);
+      document.getElementById("outSub").textContent =
+        "Base PIA: " + fmt(basePia) + " • AIME: $" + aime.toLocaleString() + " • Est. MFB: " + fmt(mfb);
+
+      document.getElementById("tblYears").textContent = yearsText;
+      document.getElementById("tblAime").textContent = "$" + aime.toLocaleString();
+      document.getElementById("tblBp1Label").textContent = "90% of First Bend Point ($" + bp1.toLocaleString() + ")";
+      document.getElementById("tblBp1").textContent = fmt(part1);
+      document.getElementById("tblBp2Label").textContent = "32% Between $" + bp1.toLocaleString() + " and $" + bp2.toLocaleString();
+      document.getElementById("tblBp2").textContent = fmt(part2);
+      document.getElementById("tblBp3Label").textContent = "15% Over $" + bp2.toLocaleString();
+      document.getElementById("tblBp3").textContent = fmt(part3);
+      document.getElementById("tblBasePia").textContent = fmt(basePia);
+      document.getElementById("tblCola").textContent = colaMult.toFixed(4) + "x (+" + ((colaMult - 1) * 100).toFixed(1) + "%)";
+      document.getElementById("tblFinal").textContent = fmt(finalCheck);
+
+      const spouses = Math.max(0, parseInt(document.getElementById("auxSpouses").value, 10) || 0);
+      const children = Math.max(0, parseInt(document.getElementById("auxChildren").value, 10) || 0);
+      const divorced = Math.max(0, parseInt(document.getElementById("divorcedSpouses").value, 10) || 0);
+      const spouseOwn = Math.max(0, parseFloat(document.getElementById("spouseOwnBenefit").value) || 0);
+      const spouseFactor = parseFloat(document.getElementById("spouseFactor").value) || 1;
+
+      const familyPool = Math.max(0, mfb - finalCheck);
+      const grossAux = (spouses * colaPia * 0.5 * spouseFactor) + (children * colaPia * 0.5);
+      const capFactor = (grossAux > familyPool && grossAux > 0) ? (familyPool / grossAux) : 1;
+
+      let payableAux = children * Math.floor(colaPia * 0.5 * capFactor);
+      if (spouses > 0) {
+        const cappedSpouse = Math.floor(colaPia * 0.5 * spouseFactor * capFactor);
+        payableAux += Math.max(0, cappedSpouse - spouseOwn);
+      }
+      const divorcedPayable = divorced * Math.floor(colaPia * 0.5 * spouseFactor);
+
+      document.getElementById("auxPool").textContent = fmt(familyPool);
+      document.getElementById("auxGross").textContent = fmt(grossAux);
+      document.getElementById("auxFactor").textContent = (capFactor * 100).toFixed(1) + "%";
+      document.getElementById("auxPayable").textContent = fmt(payableAux + divorcedPayable);
+      document.getElementById("auxTotalHh").textContent = fmt(finalCheck + payableAux);
+    }
+
+    document.getElementById("btnAddYear").addEventListener("click", () => {
+      addYearRow();
+      calcPIA();
+    });
+    document.getElementById("btnClearYears").addEventListener("click", clearYearRows);
+    document.getElementById("btnAutofill").addEventListener("click", autofillYears);
+
+    populateOnsetYears();
+    [
+      [2018, 42000], [2019, 45500], [2020, 48000], [2021, 51000],
+      [2022, 39500], [2023, 44000], [2024, 46200], [2025, 49000]
+    ].forEach((pair) => addYearRow(pair[0], pair[1]));
+    setMode("full");
+  </script>
+</body>
+</html>
