@@ -6,119 +6,185 @@
   <title>2027 SSDI Primary Insurance Amount (PIA) Calculator</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --primary: #1e3a8a;
+      --accent: #0284c7;
+      --bg: #f8fafc;
       --card: #ffffff;
-      --border: #cbd5e1;
-      --border-soft: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
-      --primary: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent-bg: #f0fdfa;
-      --accent-border: #99f6e4;
+      --border: #e2e8f0;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
       --danger: #dc2626;
-      --radius: 10px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 1rem;
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1.25rem 1rem;
+      text-align: center;
     }
 
-    header, .card {
-      background: var(--card);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      margin-bottom: 1rem;
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
     }
 
-    header h1 { margin: 0 0 0.25rem; font-size: 1.5rem; }
-    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
 
     nav {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 0.5rem;
-      margin-top: 1rem;
+      background: #172554;
+      padding: 0.65rem 0.75rem;
     }
 
     nav a {
+      color: #cbd5e1;
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--primary);
-      background: var(--primary-soft);
-      padding: 0.4rem 0.7rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 6px;
-      border: 1px solid #bfdbfe;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
 
     nav a.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.25rem;
     }
 
     .mode-toggle {
       display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
       flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .mode-btn {
       flex: 1 1 220px;
-      padding: 0.7rem 1rem;
+      padding: 0.65rem 1rem;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1px solid #cbd5e1;
       background: var(--card);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .mode-btn.active {
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       border-color: var(--primary);
     }
 
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
     .card h2 {
-      margin: 0 0 0.85rem;
-      font-size: 1.15rem;
-      border-bottom: 1px solid var(--border-soft);
+      margin: 0 0 1rem;
+      font-size: 1.1rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 0.5rem;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
 
-    .field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
-    .field input, .field select {
-      width: 100%;
-      padding: 0.6rem 0.7rem;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      font-size: 1rem;
-      background: #fff;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
       color: var(--text);
     }
 
-    .field input[readonly] { background: #f8fafc; color: var(--muted); }
-    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 0.3rem; display: block; }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[readonly] {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      color: var(--warn);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      margin-top: 0.75rem;
+    }
 
     .earnings-toolbar {
       display: flex;
@@ -126,117 +192,189 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      margin: 1rem 0 0.6rem;
+      margin: 1rem 0 0.65rem;
     }
 
-    .earnings-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .earnings-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
 
     .btn-secondary {
-      padding: 0.5rem 0.85rem;
-      border-radius: 7px;
-      border: 1px solid var(--border);
+      padding: 0.45rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .earnings-head, .earnings-row {
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .earnings-head,
+    .earnings-row {
       display: grid;
-      grid-template-columns: 95px 1fr 115px 145px 36px;
+      grid-template-columns: 92px 1fr 110px 140px 34px;
       gap: 0.5rem;
       align-items: center;
     }
 
     .earnings-head {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
-      padding: 0.4rem 0.5rem;
-      border-bottom: 1px solid var(--border-soft);
+      padding: 0.35rem 0.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .earnings-rows { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.5rem; }
+    .earnings-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
 
     .earnings-row {
-      padding: 0.45rem 0.5rem;
+      padding: 0.4rem 0.5rem;
       background: #f8fafc;
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
     }
 
     .earnings-row input {
-      width: 100%;
-      padding: 0.5rem 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 1rem;
-      background: #fff;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.95rem;
     }
 
-    .num-cell { font-variant-numeric: tabular-nums; font-size: 0.9rem; text-align: right; color: var(--muted); }
-    .num-cell strong { color: var(--text); }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.86rem;
+      text-align: right;
+      color: var(--muted);
+    }
+
+    .num-cell strong {
+      color: var(--text);
+    }
 
     .btn-remove {
       border: none;
       background: transparent;
       color: #64748b;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       line-height: 1;
       cursor: pointer;
-      padding: 0.2rem;
+      padding: 0.15rem;
     }
-    .btn-remove:hover { color: var(--danger); }
 
-    .summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
-    .stat-box { background: var(--primary-soft); border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.85rem; }
-    .stat-box.accent { background: var(--accent-bg); border-color: var(--accent-border); }
-    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 0.2rem; }
-    .stat-value { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .stat-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .btn-remove:hover {
+      color: var(--danger);
+    }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
-    th, td { padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border-soft); text-align: left; }
-    td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-    tr.total-row td { font-weight: 700; border-top: 2px solid var(--border); border-bottom: none; }
-
-    .hidden { display: none !important; }
-
-    .error-banner {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-      padding: 0.75rem 1rem;
+    .result-box {
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
       border-radius: 8px;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
+      padding: 1.25rem;
+      text-align: center;
     }
 
-    footer { text-align: center; font-size: 0.85rem; color: var(--muted); padding: 1rem 0 2rem; }
+    .result-box .label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--success);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .result-box .amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--success);
+      margin: 0.25rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    th,
+    td {
+      padding: 0.55rem 0.35rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .kofi-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .kofi-card p {
+      margin: 0 0 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
     .kofi-btn {
       display: inline-block;
-      margin: 0.5rem 0 0.75rem;
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
       background: #29abe0;
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
     }
 
-    @media (max-width: 720px) {
-      .grid-2, .grid-3, .summary-grid { grid-template-columns: 1fr; }
-      .earnings-head { display: none; }
+    .kofi-btn:hover {
+      background: #1d96c8;
+    }
+
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .earnings-head {
+        display: none;
+      }
+
       .earnings-row {
-        grid-template-columns: 96px 1fr 34px;
+        grid-template-columns: 92px 1fr 34px;
         grid-template-areas:
           "year earnings remove"
           "meta meta meta";
-        gap: 0.45rem;
-        padding: 0.65rem;
+        gap: 0.4rem;
+        padding: 0.6rem;
       }
+
       .earnings-row .field-year { grid-area: year; }
       .earnings-row .field-earnings { grid-area: earnings; }
       .earnings-row .btn-remove { grid-area: remove; }
@@ -244,68 +382,68 @@
       .earnings-row .indexed-cell {
         grid-area: meta;
         text-align: left;
-        font-size: 0.84rem;
-        padding-top: 0.3rem;
+        font-size: 0.82rem;
+        padding-top: 0.25rem;
         border-top: 1px dashed var(--border);
       }
     }
   </style>
 </head>
 <body>
+  <header>
+    <h1>2027 SSDI Primary Insurance Amount (PIA) Calculator</h1>
+    <p>AIME, Computation Years, Dropout Years &amp; Year-by-Year Wage Indexing</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Effects on SSI</a>
+    <a href="deeming.html">Parent &amp; Spouse Deeming</a>
+    <a href="pia.html" class="active">SSDI PIA</a>
+    <a href="concurrent.html">Concurrent (SSDI + SSI)</a>
+    <a href="twp-epe.html">TWP &amp; EPE Tracker</a>
+  </nav>
+
   <div class="container">
-    <div id="js-error" class="error-banner hidden"></div>
-
-    <header>
-      <h1>SSDI Primary Insurance Amount (PIA) Calculator</h1>
-      <p>Calculate AIME, SSDI Computation Years, Dropout Years &amp; Bend Point Formula with Year-by-Year Wage Indexing</p>
-      <nav>
-        <a href="index.html">Effects on SSI</a>
-        <a href="deeming.html">Parent &amp; Spouse Deeming</a>
-        <a href="pia.html" class="active">SSDI PIA</a>
-        <a href="concurrent.html">Concurrent (SSDI + SSI)</a>
-        <a href="twp.html">TWP &amp; EPE Tracker</a>
-      </nav>
-    </header>
-
     <div class="mode-toggle" role="tablist">
-      <button type="button" class="mode-btn active" id="tab-full" role="tab" aria-selected="true">
-        Full SSDI Calculation (Year-by-Year Earnings)
+      <button type="button" class="mode-btn active" id="tab-full" onclick="setMode('full')">
+        Full SSDI Calculation (Year-by-Year)
       </button>
-      <button type="button" class="mode-btn" id="tab-quick" role="tab" aria-selected="false">
+      <button type="button" class="mode-btn" id="tab-quick" onclick="setMode('quick')">
         Quick Estimate (From Known AIME)
       </button>
     </div>
 
-    <section class="card">
+    <div class="card">
       <h2>1. Eligibility Year &amp; Bend Points</h2>
       <div class="grid-2">
-        <div class="field">
+        <div>
           <label for="onsetYear">Year of Disability Eligibility / Onset Year</label>
-          <select id="onsetYear"></select>
+          <select id="onsetYear" onchange="calcPIA()"></select>
           <span class="hint">SSA locks bend points to the year you first become disabled (or turn 62).</span>
         </div>
-        <div class="field hidden" id="quick-aime-wrap">
+
+        <div id="quickAimeWrap" class="hidden">
           <label for="manualAime">Average Indexed Monthly Earnings (AIME) ($)</label>
-          <input type="number" id="manualAime" inputmode="numeric" min="0" step="1" value="3200" />
+          <input type="number" id="manualAime" inputmode="numeric" value="3200" min="0" step="1" oninput="calcPIA()" />
           <span class="hint">Rounded down to nearest whole dollar.</span>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="card" id="full-earnings-card">
+    <div class="card" id="fullEarningsCard">
       <h2>2. SSDI Computation Years &amp; Year-by-Year Earnings (20 CFR 404.211)</h2>
       <div class="grid-3">
-        <div class="field">
+        <div>
           <label for="birthYear">Worker's Birth Year</label>
-          <input type="number" id="birthYear" inputmode="numeric" min="1930" max="2015" value="1984" />
+          <input type="number" id="birthYear" inputmode="numeric" value="1984" min="1930" max="2015" oninput="calcPIA()" />
         </div>
-        <div class="field">
+        <div>
           <label for="childCareDropout">Child-Care Dropout Years (0–3)</label>
-          <input type="number" id="childCareDropout" inputmode="numeric" min="0" max="3" value="0" />
-          <span class="hint">Years with $0 earnings caring for child under age 3 (min 2 comp yrs).</span>
+          <input type="number" id="childCareDropout" inputmode="numeric" value="0" min="0" max="3" oninput="calcPIA()" />
+          <span class="hint">Years with $0 earnings caring for child under 3.</span>
         </div>
-        <div class="field">
-          <label for="indexingYearDisplay">Indexing Year (Eligibility &minus; 2)</label>
+        <div>
+          <label for="indexingYearDisplay">Indexing Year (Onset &minus; 2)</label>
           <input type="text" id="indexingYearDisplay" readonly />
           <span class="hint">Earnings from this year onward are unindexed.</span>
         </div>
@@ -313,13 +451,13 @@
 
       <div class="earnings-toolbar">
         <div>
-          <strong>Annual Earnings History (FICA-Taxed Raw Earnings)</strong>
-          <span class="hint">Enter raw earnings per year. Each year is capped at the OASDI taxable max and wage-indexed.</span>
+          <label style="margin:0;">Annual Raw FICA-Taxed Earnings</label>
+          <span class="hint" style="margin:0;">Each year is capped at the OASDI taxable max and wage-indexed.</span>
         </div>
         <div class="earnings-actions">
-          <button type="button" class="btn-secondary" id="btn-autofill">Auto-Fill Years</button>
-          <button type="button" class="btn-secondary" id="btn-add-year">+ Add Year</button>
-          <button type="button" class="btn-secondary" id="btn-clear-years">Clear All</button>
+          <button type="button" class="btn-secondary" onclick="autofillYears()">Auto-Fill Years</button>
+          <button type="button" class="btn-secondary" onclick="addYearRow()">+ Add Year</button>
+          <button type="button" class="btn-secondary" onclick="clearYearRows()">Clear All</button>
         </div>
       </div>
 
@@ -331,65 +469,60 @@
         <span></span>
       </div>
       <div id="earnings-rows" class="earnings-rows"></div>
-    </section>
 
-    <section class="card">
-      <h2>3. Calculated SSDI Primary Insurance Amount (PIA)</h2>
-      <div class="summary-grid">
-        <div class="stat-box">
-          <div class="stat-label">Calculated Base PIA (Truncated to Dime)</div>
-          <div class="stat-value" id="out-base-pia">$0.00</div>
-          <div class="stat-sub" id="out-aime-sub">Based on AIME of $0</div>
-        </div>
-        <div class="stat-box accent">
-          <div class="stat-label">Estimated 2027 Monthly SSDI Check</div>
-          <div class="stat-value" id="out-final-check">$0.00</div>
-          <div class="stat-sub">With COLAs, rounded down to dollar</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Estimated Maximum Family Benefit (MFB)</div>
-          <div class="stat-value" id="out-mfb">$0.00</div>
-          <div class="stat-sub">Disability MFB cap estimate</div>
+      <div class="note-box">
+        <strong>Note on Indexing:</strong> Enter your <em>raw</em> annual Social Security–taxed earnings from your my Social Security statement. Years before your indexing year are automatically multiplied by the AWI ratio.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Estimated 2027 Monthly SSDI Result</h2>
+      <div class="result-box">
+        <div class="label">Estimated 2027 Monthly SSDI Check (With COLAs)</div>
+        <div class="amount" id="outFinal">$0.00</div>
+        <div style="font-size: 0.85rem; color: #065f46;" id="outSub">
+          Base PIA: $0.00 &bull; AIME: $0 &bull; Est. MFB: $0.00
         </div>
       </div>
-      <table>
-        <tbody>
-          <tr><td>Elapsed / Dropout / Computation Years</td><td id="tbl-years">—</td></tr>
-          <tr><td>Applicable AIME (Rounded Down to Nearest Dollar)</td><td id="tbl-aime">$0</td></tr>
-          <tr><td id="tbl-bp1-label">90% of First Bend Point</td><td id="tbl-bp1">$0.00</td></tr>
-          <tr><td id="tbl-bp2-label">32% of Earnings Between Bend Points</td><td id="tbl-bp2">$0.00</td></tr>
-          <tr><td id="tbl-bp3-label">15% of Earnings Over Second Bend Point</td><td id="tbl-bp3">$0.00</td></tr>
-          <tr><td>Cumulative COLA Multiplier Applied (Through 2027)</td><td id="tbl-cola">1.0000x (+0.0%)</td></tr>
-          <tr class="total-row"><td>Final Estimated 2027 SSDI Monthly Benefit</td><td id="tbl-final">$0.00</td></tr>
-        </tbody>
-      </table>
-    </section>
 
-    <section class="card">
+      <table>
+        <tr><td>Elapsed / Dropout / Computation Years</td><td class="num" id="tblYears">—</td></tr>
+        <tr><td>Applicable AIME (Rounded Down to Dollar)</td><td class="num" id="tblAime">$0</td></tr>
+        <tr><td id="tblBp1Label">90% of First Bend Point</td><td class="num" id="tblBp1">$0.00</td></tr>
+        <tr><td id="tblBp2Label">32% Between Bend Points</td><td class="num" id="tblBp2">$0.00</td></tr>
+        <tr><td id="tblBp3Label">15% Over Second Bend Point</td><td class="num" id="tblBp3">$0.00</td></tr>
+        <tr><td>Calculated Base PIA (Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
+        <tr><td>Cumulative COLA Multiplier (Through 2027)</td><td class="num" id="tblCola">1.0000x (+0.0%)</td></tr>
+        <tr><td><strong>Final Estimated 2027 SSDI Monthly Benefit</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
       <h2>4. Auxiliary Benefits &amp; Dual Entitlement</h2>
       <div class="grid-3">
-        <div class="field">
-          <label for="auxSpouses">Eligible Spouses (Child-in-Care or 62+)</label>
-          <input type="number" id="auxSpouses" inputmode="numeric" min="0" value="0" />
+        <div>
+          <label for="auxSpouses">Eligible Spouses (Child-in-Care / 62+)</label>
+          <input type="number" id="auxSpouses" inputmode="numeric" value="0" min="0" oninput="calcPIA()" />
         </div>
-        <div class="field">
+        <div>
           <label for="auxChildren">Eligible Children</label>
-          <input type="number" id="auxChildren" inputmode="numeric" min="0" value="0" />
+          <input type="number" id="auxChildren" inputmode="numeric" value="0" min="0" oninput="calcPIA()" />
         </div>
-        <div class="field">
-          <label for="divorcedSpouses">Independently Entitled Divorced Spouses</label>
-          <input type="number" id="divorcedSpouses" inputmode="numeric" min="0" value="0" />
+        <div>
+          <label for="divorcedSpouses">Indep. Entitled Divorced Spouses</label>
+          <input type="number" id="divorcedSpouses" inputmode="numeric" value="0" min="0" oninput="calcPIA()" />
         </div>
       </div>
       <div class="grid-2" style="margin-top: 1rem;">
-        <div class="field">
-          <label for="spouseOwnBenefit">Spouse's Own Monthly Benefit (Dual Entitlement)</label>
-          <input type="number" id="spouseOwnBenefit" inputmode="decimal" min="0" step="1" value="0" />
+        <div>
+          <label for="spouseOwnBenefit">Spouse's Own Monthly Benefit ($/mo)</label>
+          <input type="number" id="spouseOwnBenefit" inputmode="decimal" value="0" min="0" step="1" oninput="calcPIA()" />
+          <span class="hint">Dual entitlement: pays own + excess auxiliary.</span>
         </div>
-        <div class="field">
-          <label for="spouseFactor">Spouse Age / Claiming Factor (% of 50% Rate)</label>
-          <select id="spouseFactor">
-            <option value="1">100% — Child-in-Care or Full Retirement Age</option>
+        <div>
+          <label for="spouseFactor">Spouse Age / Claiming Factor</label>
+          <select id="spouseFactor" onchange="calcPIA()">
+            <option value="1">100% — Child-in-Care or FRA</option>
             <option value="0.70">70% — Age 62</option>
             <option value="0.75">75% — Age 63</option>
             <option value="0.8333">83.33% — Age 64</option>
@@ -397,52 +530,115 @@
           </select>
         </div>
       </div>
-      <table style="margin-top: 1rem;">
-        <tbody>
-          <tr><td>Available Family Pool for Auxiliaries</td><td id="aux-pool">$0.00</td></tr>
-          <tr><td>Gross Auxiliary Claims Before Family Cap</td><td id="aux-gross">$0.00</td></tr>
-          <tr><td>Family Cap Reduction Factor</td><td id="aux-factor">100.0%</td></tr>
-          <tr><td>Payable Auxiliary Total</td><td id="aux-payable">$0.00</td></tr>
-          <tr class="total-row"><td>Total Combined Household Benefit on Record</td><td id="aux-total-hh">$0.00</td></tr>
-        </tbody>
-      </table>
-    </section>
 
-    <footer>
-      <p>Educational estimate based on SSA bend points (2000–2027), SSDI 1-for-5 dropout rules, and COLA compounding.</p>
-      <a class="kofi-btn" href="https://ko-fi.com" target="_blank" rel="noopener">Support on Ko-fi (Optional)</a>
-    </footer>
+      <table>
+        <tr><td>Available Family Pool (MFB minus Worker Benefit)</td><td class="num" id="auxPool">$0.00</td></tr>
+        <tr><td>Gross Auxiliary Claims Before Family Cap</td><td class="num" id="auxGross">$0.00</td></tr>
+        <tr><td>Family Cap Reduction Factor</td><td class="num" id="auxFactor">100.0%</td></tr>
+        <tr><td>Payable Auxiliary Total</td><td class="num" id="auxPayable">$0.00</td></tr>
+        <tr><td><strong>Total Combined Household Benefit on Record</strong></td><td class="num" id="auxTotalHh">$0.00</td></tr>
+      </table>
+    </div>
+
+    <div class="kofi-card">
+      <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
+    </div>
+
+    <div class="disclaimer">
+      Educational estimate based on SSA bend points (2000–2027), SSDI 1-for-5 dropout rules (20 CFR 404.211), and SSA COLA compounding.
+    </div>
   </div>
 
   <script>
-    (function () {
-      const errBanner = document.getElementById("js-error");
-      function showError(msg) {
-        if (!errBanner) return;
-        errBanner.textContent = "Calculator script error: " + msg;
-        errBanner.classList.remove("hidden");
+    const BEND_POINTS = {
+      2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
+      2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785],
+      2019: [926, 5583],  2018: [895, 5397],  2017: [885, 5336],  2016: [856, 5157],
+      2015: [826, 4980],  2014: [816, 4917],  2013: [791, 4768],  2012: [767, 4624],
+      2011: [749, 4517],  2010: [761, 4586],  2009: [748, 4505],  2008: [711, 4288],
+      2007: [680, 4100],  2006: [656, 3955],  2005: [627, 3779],  2004: [612, 3689],
+      2003: [606, 3653],  2002: [592, 3567],  2001: [561, 3381],  2000: [531, 3202]
+    };
+
+    const COLAS = {
+      2000: 0.035, 2001: 0.026, 2002: 0.014, 2003: 0.021, 2004: 0.027,
+      2005: 0.041, 2006: 0.033, 2007: 0.023, 2008: 0.058, 2009: 0.000,
+      2010: 0.000, 2011: 0.036, 2012: 0.017, 2013: 0.015, 2014: 0.017,
+      2015: 0.000, 2016: 0.003, 2017: 0.020, 2018: 0.028, 2019: 0.016,
+      2020: 0.013, 2021: 0.059, 2022: 0.087, 2023: 0.032, 2024: 0.025,
+      2025: 0.028, 2026: 0.028
+    };
+
+    const AWI = {
+      1985: 16822.51, 1986: 17321.82, 1987: 18426.51, 1988: 19334.04, 1989: 20099.55,
+      1990: 21027.98, 1991: 21811.60, 1992: 22935.42, 1993: 23132.67, 1994: 23753.53,
+      1995: 24705.66, 1996: 25913.90, 1997: 27426.00, 1998: 28861.44, 1999: 30469.84,
+      2000: 32154.82, 2001: 32921.92, 2002: 33252.09, 2003: 34064.95, 2004: 35648.55,
+      2005: 36952.94, 2006: 38651.41, 2007: 40405.48, 2008: 41334.97, 2009: 40711.61,
+      2010: 41673.83, 2011: 42979.61, 2012: 44321.67, 2013: 44888.16, 2014: 46481.52,
+      2015: 48098.63, 2016: 48642.15, 2017: 50321.89, 2018: 52145.80, 2019: 54099.99,
+      2020: 55628.60, 2021: 60575.07, 2022: 63795.13, 2023: 66621.80, 2024: 69846.57,
+      2025: 72500.00
+    };
+
+    const TAX_MAX = {
+      1985: 39600,  1986: 42000,  1987: 43800,  1988: 45000,  1989: 48000,
+      1990: 51300,  1991: 53400,  1992: 55500,  1993: 57600,  1994: 60600,
+      1995: 61200,  1996: 62700,  1997: 65400,  1998: 68400,  1999: 72600,
+      2000: 76200,  2001: 80400,  2002: 84900,  2003: 87000,  2004: 87900,
+      2005: 90000,  2006: 94200,  2007: 97500,  2008: 102000, 2009: 106800,
+      2010: 106800, 2011: 106800, 2012: 110100, 2013: 113700, 2014: 117000,
+      2015: 118500, 2016: 118500, 2017: 127200, 2018: 128400, 2019: 132900,
+      2020: 137700, 2021: 142800, 2022: 147000, 2023: 160200, 2024: 168600,
+      2025: 176100, 2026: 184500
+    };
+
+    let mode = "full";
+
+    function fmt(num) {
+      return "$" + Number(num || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function truncDime(num) {
+      return Math.floor(num * 10 + 1e-9) / 10;
+    }
+
+    function populateOnsetYears() {
+      const sel = document.getElementById("onsetYear");
+      const years = Object.keys(BEND_POINTS).sort((a, b) => Number(b) - Number(a));
+      years.forEach((yr) => {
+        const opt = document.createElement("option");
+        opt.value = yr;
+        opt.textContent = yr + " ($" + BEND_POINTS[yr][0].toLocaleString() + " & $" + BEND_POINTS[yr][1].toLocaleString() + " Bend Points)";
+        sel.appendChild(opt);
+      });
+      sel.value = "2026";
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      const isFull = mode === "full";
+      document.getElementById("tab-full").classList.toggle("active", isFull);
+      document.getElementById("tab-quick").classList.toggle("active", !isFull);
+      document.getElementById("fullEarningsCard").classList.toggle("hidden", !isFull);
+      document.getElementById("quickAimeWrap").classList.toggle("hidden", isFull);
+      calcPIA();
+    }
+
+    function addYearRow(year, raw) {
+      const container = document.getElementById("earnings-rows");
+      if (year === undefined) {
+        const last = container.querySelector(".earnings-row:last-child .field-year");
+        year = last && last.value ? parseInt(last.value, 10) + 1 : 2024;
       }
+      if (raw === undefined) raw = "";
 
-      const BEND_POINTS = {
-        2027: [1340, 8077], 2026: [1286, 7749], 2025: [1226, 7391], 2024: [1174, 7078],
-        2023: [1115, 6721], 2022: [1024, 6172], 2021: [996, 6002],  2020: [960, 5785],
-        2019: [926, 5583],  2018: [895, 5397],  2017: [885, 5336],  2016: [856, 5157],
-        2015: [826, 4980],  2014: [816, 4917],  2013: [791, 4768],  2012: [767, 4624],
-        2011: [749, 4517],  2010: [761, 4586],  2009: [748, 4505],  2008: [711, 4288],
-        2007: [680, 4100],  2006: [656, 3955],  2005: [627, 3779],  2004: [612, 3689],
-        2003: [606, 3653],  2002: [592, 3567],  2001: [561, 3381],  2000: [531, 3202]
-      };
-
-      const COLAS = {
-        2000: 0.035, 2001: 0.026, 2002: 0.014, 2003: 0.021, 2004: 0.027,
-        2005: 0.041, 2006: 0.033, 2007: 0.023, 2008: 0.058, 2009: 0.000,
-        2010: 0.000, 2011: 0.036, 2012: 0.017, 2013: 0.015, 2014: 0.017,
-        2015: 0.000, 2016: 0.003, 2017: 0.020, 2018: 0.028, 2019: 0.016,
-        2020: 0.013, 2021: 0.059, 2022: 0.087, 2023: 0.032, 2024: 0.025,
-        2025: 0.028, 2026: 0.028
-      };
-
-      const AWI = {
-        1985: 16822.51, 1986: 17321.82, 1987: 18426.51, 1988: 19334.04, 1989: 20099.55,
-        1990: 21027.98, 1991: 21811.60, 1992: 22935.42, 1993: 23132.67, 1994: 23753.53,
-        1995: 24705.66, 1996: 25913.90, 1997: 27426.
+      const row = document.createElement("div");
+      row.className = "earnings-row";
+      row.innerHTML =
+        '<input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2030" value="' + year + '" oninput="calcPIA()" />' +
+        '<input type="number" class="field-
