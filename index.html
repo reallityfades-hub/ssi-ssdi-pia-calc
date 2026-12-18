@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2027 Effects on SSI Calculator</title>
   <style>
     :root {
@@ -240,11 +240,12 @@
   </header>
 
   <nav>
-    <a href="index.html" class="active">Effects on SSI</a>
-    <a href="deeming.html" class="">Parent &amp; Spouse Deeming</a>
-    <a href="pia.html" class="">SSDI PIA</a>
-    <a href="concurrent.html" class="">Concurrent (SSDI + SSI)</a>
-    <a href="twp-epe.html" class="">TWP &amp; EPE Tracker</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/index.html" class="active">Effects on SSI</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/deeming.html">Parent &amp; Spouse Deeming</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/pia.html">SSDI PIA</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/concurrent.html">Concurrent (SSDI + SSI)</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/twp-epe.html">TWP &amp; EPE Tracker</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/cdr-diary.html">CDR / Diary Types</a>
   </nav>
 
   <div class="container">
@@ -271,8 +272,8 @@
 
         <div id="customShelterWrap" class="hidden">
           <label for="shelterHelp">Monthly Value of Shelter Help ($/mo)</label>
-          <input type="number" id="shelterHelp" value="0" min="0" step="1" oninput="calcSSI()" />
-          <span class="hint" id="pmvHint">Capped at PMV ($363.00 individual / $534.67 couple)</span>
+          <input type="number" id="shelterHelp" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint" id="pmvHint">Capped at PMV ($363.00 for individual)</span>
         </div>
       </div>
 
@@ -286,25 +287,25 @@
       <div class="grid-2">
         <div>
           <label for="unearnedIncome">Monthly Unearned Income ($/mo)</label>
-          <input type="number" id="unearnedIncome" value="0" min="0" step="1" oninput="calcSSI()" />
+          <input type="number" id="unearnedIncome" value="0" min="0" step="1" oninput="calcSSI()">
           <span class="hint">e.g., SSDI, pension, cash gifts, workers' comp</span>
         </div>
 
         <div>
           <label for="earnedIncome">Monthly Gross Earned Income ($/mo)</label>
-          <input type="number" id="earnedIncome" value="0" min="0" step="1" oninput="calcSSI()" />
+          <input type="number" id="earnedIncome" value="0" min="0" step="1" oninput="calcSSI()">
           <span class="hint">Gross wages before taxes (or net self-employment earnings)</span>
         </div>
 
         <div>
           <label for="seie">Student Earned Income Exclusion (SEIE) ($/mo)</label>
-          <input type="number" id="seie" value="0" min="0" step="1" oninput="calcSSI()" />
+          <input type="number" id="seie" value="0" min="0" step="1" oninput="calcSSI()">
           <span class="hint">For eligible students under age 22 (if applicable)</span>
         </div>
 
         <div>
           <label for="irwe">Impairment-Related Work Expenses (IRWE) ($/mo)</label>
-          <input type="number" id="irwe" value="0" min="0" step="1" oninput="calcSSI()" />
+          <input type="number" id="irwe" value="0" min="0" step="1" oninput="calcSSI()">
           <span class="hint">Disability-related work expenses deducted before the 1/2 split</span>
         </div>
       </div>
@@ -321,18 +322,20 @@
       </div>
 
       <table>
-        <tr><td>2027 Federal Benefit Rate (FBR)</td><td class="num" id="rowFbr">$1,029.00</td></tr>
-        <tr><td>Less: Shelter-Only ISM / VTR Reduction</td><td class="num" id="rowShelter">-$0.00</td></tr>
-        <tr><td>Adjusted Base SSI Rate</td><td class="num" id="rowBase">$1,029.00</td></tr>
-        <tr><td>Countable Unearned Income (after $20 general exclusion)</td><td class="num" id="rowCountUnearned">$0.00</td></tr>
-        <tr><td>Countable Earned Income (after SEIE, rem. $20, $65, IRWE &amp; 1/2 split)</td><td class="num" id="rowCountEarned">$0.00</td></tr>
-        <tr><td><strong>Total Countable Income</strong></td><td class="num" id="rowTotalCountable">$0.00</td></tr>
+        <tbody>
+          <tr><td>2027 Federal Benefit Rate (FBR)</td><td class="num" id="rowFbr">$1,029.00</td></tr>
+          <tr><td>Less: Shelter-Only ISM / VTR Reduction</td><td class="num" id="rowShelter">-$0.00</td></tr>
+          <tr><td>Adjusted Base SSI Rate</td><td class="num" id="rowBase">$1,029.00</td></tr>
+          <tr><td>Countable Unearned Income (after $20 general exclusion)</td><td class="num" id="rowCountUnearned">$0.00</td></tr>
+          <tr><td>Countable Earned Income (after SEIE, rem. $20, $65, IRWE &amp; 1/2 split)</td><td class="num" id="rowCountEarned">$0.00</td></tr>
+          <tr><td><strong>Total Countable Income</strong></td><td class="num" id="rowTotalCountable">$0.00</td></tr>
+        </tbody>
       </table>
     </div>
 
     <div class="kofi-card">
       <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
-      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi (Optional)</a>
     </div>
 
     <div class="disclaimer">
@@ -368,4 +371,48 @@
       const arrangement = document.getElementById("livingArrangement").value;
       let shelterReduction = 0;
       if (arrangement === "vtr") {
-        shelterReduction = v
+        shelterReduction = vtrAmount;
+      } else if (arrangement === "pmv") {
+        const help = Math.max(0, Number(document.getElementById("shelterHelp").value) || 0);
+        shelterReduction = Math.min(help, pmvCap);
+      }
+
+      const baseRate = Math.max(0, Math.round((fbr - shelterReduction) * 100) / 100);
+
+      const unearned = Math.max(0, Number(document.getElementById("unearnedIncome").value) || 0);
+      const earned = Math.max(0, Number(document.getElementById("earnedIncome").value) || 0);
+      const seie = Math.max(0, Number(document.getElementById("seie").value) || 0);
+      const irwe = Math.max(0, Number(document.getElementById("irwe").value) || 0);
+
+      // General income exclusion ($20) applies first to unearned, remainder to earned
+      const genUsedOnUnearned = Math.min(unearned, 20);
+      const remGen = 20 - genUsedOnUnearned;
+      const countableUnearned = Math.max(0, unearned - genUsedOnUnearned);
+
+      // Earned income exclusions: SEIE -> remaining $20 -> $65 -> IRWE -> 1/2 split
+      let workRem = Math.max(0, earned - seie);
+      workRem = Math.max(0, workRem - remGen);
+      workRem = Math.max(0, workRem - 65);
+      workRem = Math.max(0, workRem - irwe);
+      const countableEarned = Math.round((workRem / 2) * 100) / 100;
+
+      const totalCountable = Math.round((countableUnearned + countableEarned) * 100) / 100;
+      const finalSsi = Math.max(0, Math.round((baseRate - totalCountable) * 100) / 100);
+      const totalMonthly = Math.round((finalSsi + unearned + earned) * 100) / 100;
+
+      document.getElementById("rowFbr").textContent = fmt(fbr);
+      document.getElementById("rowShelter").textContent = "-" + fmt(shelterReduction);
+      document.getElementById("rowBase").textContent = fmt(baseRate);
+      document.getElementById("rowCountUnearned").textContent = fmt(countableUnearned);
+      document.getElementById("rowCountEarned").textContent = fmt(countableEarned);
+      document.getElementById("rowTotalCountable").textContent = fmt(totalCountable);
+      document.getElementById("finalSsi").textContent = fmt(finalSsi);
+      document.getElementById("totalIncomeNote").textContent =
+        "Total Monthly Income (SSI + Own Income): " + fmt(totalMonthly);
+    }
+
+    toggleCustomShelter();
+    calcSSI();
+  </script>
+</body>
+</html>
