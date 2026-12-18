@@ -409,12 +409,21 @@
     </div>
 
     <div class="card">
-      <h2>1. Eligibility Year &amp; Bend Points</h2>
+      <h2>1. Eligibility Year, COLA Mode &amp; Bend Points</h2>
       <div class="grid-2">
         <div>
           <label for="onsetYear">Year of Disability Eligibility / Onset Year</label>
           <select id="onsetYear"></select>
           <span class="hint">SSA locks bend points to the year you first become disabled (or turn 62).</span>
+        </div>
+
+        <div>
+          <label for="colaMode">COLA Adjustment</label>
+          <select id="colaMode">
+            <option value="with">With COLAs (Compounded Through 2027)</option>
+            <option value="without">Without COLAs (Base Eligibility-Year PIA)</option>
+          </select>
+          <span class="hint">Use "Without COLAs" to compare directly against a 2009 AnyPIA base PIA.</span>
         </div>
 
         <div id="quickAimeWrap" class="hidden">
@@ -471,9 +480,9 @@
     </div>
 
     <div class="card">
-      <h2>3. Estimated 2027 Monthly SSDI Result</h2>
+      <h2>3. Estimated SSDI Result</h2>
       <div class="result-box">
-        <div class="label">Estimated 2027 Monthly SSDI Check (With COLAs)</div>
+        <div class="label" id="outLabel">Estimated 2027 Monthly SSDI Check (With COLAs)</div>
         <div class="amount" id="outFinal">$0.00</div>
         <div style="font-size: 0.85rem; color: #065f46;" id="outSub">
           Base PIA: $0.00 &bull; AIME: $0 &bull; Est. MFB: $0.00
@@ -487,8 +496,8 @@
         <tr><td id="tblBp2Label">32% Between Bend Points</td><td class="num" id="tblBp2">$0.00</td></tr>
         <tr><td id="tblBp3Label">15% Over Second Bend Point</td><td class="num" id="tblBp3">$0.00</td></tr>
         <tr><td>Calculated Base PIA (Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
-        <tr><td>Cumulative COLA Multiplier (Through 2027)</td><td class="num" id="tblCola">1.0000x (+0.0%)</td></tr>
-        <tr><td><strong>Final Estimated 2027 SSDI Monthly Benefit</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
+        <tr><td>COLA Multiplier Applied</td><td class="num" id="tblCola">1.0000x (+0.0%)</td></tr>
+        <tr><td><strong>Final Estimated Monthly SSDI Benefit</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
       </table>
     </div>
 
@@ -730,6 +739,7 @@
       function calcPIA() {
         var onsetYear = parseInt($("onsetYear").value, 10) || 2026;
         var indexingYear = parseInt($("indexingYear").value, 10) || (onsetYear - 2);
+        var colaMode = $("colaMode") ? $("colaMode").value : "with";
         var bpPair = BEND_POINTS[onsetYear] || BEND_POINTS[2026];
         var bp1 = bpPair[0];
         var bp2 = bpPair[1];
@@ -785,13 +795,23 @@
         var baseMfb = Math.max(basePia, Math.min(basePia * 1.5, Math.max(basePia, truncDime(aime * 0.85))));
 
         var colaMult = 1;
-        for (var y = onsetYear; y <= 2026; y++) if (COLAS[y]) colaMult *= (1 + COLAS[y]);
-        var colaPia = truncDime(basePia * colaMult);
+        if (colaMode === "with") {
+          for (var y = onsetYear; y <= 2026; y++) {
+            if (COLAS[y]) colaMult *= (1 + COLAS[y]);
+          }
+        }
+        var appliedPia = truncDime(basePia * colaMult);
         var mfb = truncDime(baseMfb * colaMult);
-        var finalCheck = Math.floor(colaPia);
+        var finalCheck = Math.floor(appliedPia);
 
+        $("outLabel").textContent = colaMode === "without"
+          ? "Estimated Base SSDI Benefit (Without COLAs)"
+          : "Estimated 2027 Monthly SSDI Check (With COLAs)";
         $("outFinal").textContent = fmt(finalCheck);
-        $("outSub").textContent = "Base PIA: " + fmt(basePia) + " • AIME: $" + aime.toLocaleString() + " • Est. MFB: " + fmt(mfb);
+        $("outSub").textContent =
+          (colaMode === "without" ? "Un-COLA'd Base PIA: " : "Base PIA: ") +
+          fmt(basePia) + " • AIME: $" + aime.toLocaleString() + " • Est. MFB: " + fmt(mfb);
+
         $("tblYears").textContent = yearsText;
         $("tblAime").textContent = "$" + aime.toLocaleString();
         $("tblBp1Label").textContent = "90% of First Bend Point ($" + bp1.toLocaleString() + ")";
@@ -801,7 +821,9 @@
         $("tblBp3Label").textContent = "15% Over $" + bp2.toLocaleString();
         $("tblBp3").textContent = fmt(part3);
         $("tblBasePia").textContent = fmt(basePia);
-        $("tblCola").textContent = colaMult.toFixed(4) + "x (+" + ((colaMult - 1) * 100).toFixed(1) + "%)";
+        $("tblCola").textContent = colaMode === "without"
+          ? "1.0000x (Disabled)"
+          : colaMult.toFixed(4) + "x (+" + ((colaMult - 1) * 100).toFixed(1) + "%)";
         $("tblFinal").textContent = fmt(finalCheck);
 
         var spouses = Math.max(0, parseInt($("auxSpouses").value, 10) || 0);
@@ -811,15 +833,15 @@
         var spouseFactor = parseFloat($("spouseFactor").value) || 1;
 
         var familyPool = Math.max(0, mfb - finalCheck);
-        var grossAux = (spouses * colaPia * 0.5 * spouseFactor) + (children * colaPia * 0.5);
+        var grossAux = (spouses * appliedPia * 0.5 * spouseFactor) + (children * appliedPia * 0.5);
         var capFactor = (grossAux > familyPool && grossAux > 0) ? (familyPool / grossAux) : 1;
 
-        var payableAux = children * Math.floor(colaPia * 0.5 * capFactor);
+        var payableAux = children * Math.floor(appliedPia * 0.5 * capFactor);
         if (spouses > 0) {
-          var cappedSpouse = Math.floor(colaPia * 0.5 * spouseFactor * capFactor);
+          var cappedSpouse = Math.floor(appliedPia * 0.5 * spouseFactor * capFactor);
           payableAux += Math.max(0, cappedSpouse - spouseOwn);
         }
-        var divorcedPayable = divorced * Math.floor(colaPia * 0.5 * spouseFactor);
+        var divorcedPayable = divorced * Math.floor(appliedPia * 0.5 * spouseFactor);
 
         $("auxPool").textContent = fmt(familyPool);
         $("auxGross").textContent = fmt(grossAux);
@@ -854,7 +876,7 @@
             calcPIA();
           });
         }
-        ["manualAime", "birthYear", "childCareDropout", "auxSpouses", "auxChildren", "divorcedSpouses", "spouseOwnBenefit", "spouseFactor"]
+        ["manualAime", "birthYear", "childCareDropout", "colaMode", "auxSpouses", "auxChildren", "divorcedSpouses", "spouseOwnBenefit", "spouseFactor"]
           .forEach(function (id) {
             var el = $(id);
             if (!el) return;
