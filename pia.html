@@ -544,6 +544,11 @@
       </table>
     </div>
 
+    <div class="card" id="debugCard">
+      <h2>Debug: Earnings Indexing &amp; Divisor Check</h2>
+      <pre id="debug-out" style="white-space:pre-wrap;font-size:0.82rem;background:#f8fafc;padding:0.75rem;border-radius:6px;border:1px solid #e2e8f0;overflow:auto;"></pre>
+    </div>
+
     <div class="kofi-card">
       <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
       <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
@@ -736,6 +741,56 @@
         calcPIA();
       }
 
+      function renderDebug() {
+        var out = document.getElementById("debug-out");
+        if (!out) return;
+
+        var onsetYear = parseInt($("onsetYear") ? $("onsetYear").value : "", 10) || 2009;
+        var idxYear = parseInt($("indexingYear") ? $("indexingYear").value : "", 10) || (onsetYear - 2);
+        var rows = Array.prototype.slice.call(document.querySelectorAll("#earnings-rows .earnings-row")).map(function (r) {
+          var y = parseInt(r.querySelector(".field-year").value, 10);
+          var raw = Math.max(0, parseFloat(r.querySelector(".field-earnings").value) || 0);
+          var cap = TAX_MAX[y] !== undefined ? TAX_MAX[y] : Infinity;
+          var capped = Math.min(raw, cap);
+          var missingAwi = (y && y < idxYear && (!AWI[y] || !AWI[idxYear]));
+          var indexed = (!missingAwi && y < idxYear) ? capped * (AWI[idxYear] / AWI[y]) : capped;
+          return { y: y, raw: raw, capped: capped, indexed: indexed, missingAwi: missingAwi };
+        }).filter(function (x) { return !isNaN(x.y); });
+
+        rows.sort(function (a, b) { return b.indexed - a.indexed; });
+
+        var lines = [];
+        lines.push("Onset: " + onsetYear + " | Indexing Year: " + idxYear + " | Rows: " + rows.length);
+        lines.push("");
+        lines.push("Divisor sensitivity (Top N indexed earnings):");
+        [2, 3, 4, 5, 6].forEach(function (n) {
+          var sum = 0;
+          for (var i = 0; i < n; i++) sum += (rows[i] ? rows[i].indexed : 0);
+          var aime = Math.floor(sum / (n * 12));
+          lines.push("  Top " + n + ": sum=" + Math.round(sum).toLocaleString() + " -> AIME=" + aime);
+        });
+
+        var missing = rows.filter(function (x) { return x.missingAwi; }).map(function (x) { return x.y; });
+        if (missing.length) {
+          lines.push("");
+          lines.push("WARNING - missing AWI for pre-" + idxYear + " years: " + missing.join(", "));
+        }
+
+        lines.push("");
+        lines.push("Year | Raw | Capped | Indexed");
+        rows.forEach(function (x) {
+          lines.push(
+            x.y + " | " +
+            Math.round(x.raw).toLocaleString() + " | " +
+            Math.round(x.capped).toLocaleString() + " | " +
+            Math.round(x.indexed).toLocaleString() +
+            (x.missingAwi ? " (UNINDEXED - NO AWI)" : "")
+          );
+        });
+
+        out.textContent = lines.join("\n");
+      }
+
       function calcPIA() {
         var onsetYear = parseInt($("onsetYear").value, 10) || 2026;
         var indexingYear = parseInt($("indexingYear").value, 10) || (onsetYear - 2);
@@ -848,6 +903,8 @@
         $("auxFactor").textContent = (capFactor * 100).toFixed(1) + "%";
         $("auxPayable").textContent = fmt(payableAux + divorcedPayable);
         $("auxTotalHh").textContent = fmt(finalCheck + payableAux);
+
+        renderDebug();
       }
 
       document.addEventListener("click", function (e) {
