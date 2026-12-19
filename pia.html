@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- saved from url=(0062)https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/pia.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2027 SSDI Primary Insurance Amount (PIA) Calculator</title>
   <style>
     :root {
@@ -419,11 +419,12 @@
   </header>
 
   <nav>
-    <a href="index.html">Effects on SSI</a>
-    <a href="deeming.html">Parent &amp; Spouse Deeming</a>
-    <a href="pia.html" class="active">SSDI PIA</a>
-    <a href="concurrent.html">Concurrent (SSDI + SSI)</a>
-    <a href="twp-epe.html">TWP &amp; EPE Tracker</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/index.html">Effects on SSI</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/deeming.html">Parent &amp; Spouse Deeming</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/pia.html" class="active">SSDI PIA</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/concurrent.html">Concurrent (SSDI + SSI)</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/twp-epe.html">TWP &amp; EPE Tracker</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/cdr-diary.html">When Is My CDR?</a>
   </nav>
 
   <div class="container">
@@ -441,7 +442,7 @@
       <div class="grid-2">
         <div>
           <label for="onsetYear">Year of Disability Eligibility / Onset Year</label>
-          <select id="onsetYear"></select>
+          <select id="onsetYear"><option value="2027">2027 ($1,340 &amp; $8,077 Bend Points)</option><option value="2026">2026 ($1,286 &amp; $7,749 Bend Points)</option><option value="2025">2025 ($1,226 &amp; $7,391 Bend Points)</option><option value="2024">2024 ($1,174 &amp; $7,078 Bend Points)</option><option value="2023">2023 ($1,115 &amp; $6,721 Bend Points)</option><option value="2022">2022 ($1,024 &amp; $6,172 Bend Points)</option><option value="2021">2021 ($996 &amp; $6,002 Bend Points)</option><option value="2020">2020 ($960 &amp; $5,785 Bend Points)</option><option value="2019">2019 ($926 &amp; $5,583 Bend Points)</option><option value="2018">2018 ($895 &amp; $5,397 Bend Points)</option><option value="2017">2017 ($885 &amp; $5,336 Bend Points)</option><option value="2016">2016 ($856 &amp; $5,157 Bend Points)</option><option value="2015">2015 ($826 &amp; $4,980 Bend Points)</option><option value="2014">2014 ($816 &amp; $4,917 Bend Points)</option><option value="2013">2013 ($791 &amp; $4,768 Bend Points)</option><option value="2012">2012 ($767 &amp; $4,624 Bend Points)</option><option value="2011">2011 ($749 &amp; $4,517 Bend Points)</option><option value="2010">2010 ($761 &amp; $4,586 Bend Points)</option><option value="2009">2009 ($748 &amp; $4,505 Bend Points)</option><option value="2008">2008 ($711 &amp; $4,288 Bend Points)</option><option value="2007">2007 ($680 &amp; $4,100 Bend Points)</option><option value="2006">2006 ($656 &amp; $3,955 Bend Points)</option><option value="2005">2005 ($627 &amp; $3,779 Bend Points)</option><option value="2004">2004 ($612 &amp; $3,689 Bend Points)</option><option value="2003">2003 ($606 &amp; $3,653 Bend Points)</option><option value="2002">2002 ($592 &amp; $3,567 Bend Points)</option><option value="2001">2001 ($561 &amp; $3,381 Bend Points)</option><option value="2000">2000 ($531 &amp; $3,202 Bend Points)</option></select>
           <span class="hint">SSA locks bend points to the year you first become disabled (or turn 62).</span>
         </div>
 
@@ -456,7 +457,7 @@
 
         <div id="quickAimeWrap" class="hidden">
           <label for="manualAime">Average Indexed Monthly Earnings (AIME) ($)</label>
-          <input type="number" id="manualAime" inputmode="numeric" value="3200" min="0" step="1" />
+          <input type="number" id="manualAime" inputmode="numeric" value="3200" min="0" step="1">
           <span class="hint">Rounded down to nearest whole dollar.</span>
         </div>
       </div>
@@ -467,17 +468,17 @@
       <div class="grid-3">
         <div>
           <label for="birthYear">Worker's Birth Year</label>
-          <input type="number" id="birthYear" inputmode="numeric" value="1984" min="1929" max="2015" />
+          <input type="number" id="birthYear" inputmode="numeric" value="1984" min="1929" max="2015">
         </div>
         <div>
           <label for="childCareDropout">Child-Care Dropout Years (0–3)</label>
-          <input type="number" id="childCareDropout" inputmode="numeric" value="0" min="0" max="3" />
+          <input type="number" id="childCareDropout" inputmode="numeric" value="0" min="0" max="3">
           <span class="hint">Years with $0 earnings caring for child under 3.</span>
         </div>
         <div>
           <label for="indexingYear">Indexing Year (Editable)</label>
-          <input type="number" id="indexingYear" inputmode="numeric" min="1951" max="2025" value="2024" />
-          <span class="hint">Defaults to Onset &minus; 2. Override for prior freeze/eligibility.</span>
+          <input type="number" id="indexingYear" inputmode="numeric" min="1951" max="2025" value="2024">
+          <span class="hint">Defaults to Onset − 2. Override for prior freeze/eligibility.</span>
         </div>
       </div>
 
@@ -501,7 +502,7 @@
         <span style="text-align:right">Indexed ($)</span>
         <span></span>
       </div>
-      <div id="earnings-rows" class="earnings-rows"></div>
+      <div id="earnings-rows" class="earnings-rows"><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$42,000</div><div class="num-cell indexed-cell"><strong>Indexed: $56,257</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$45,500</div><div class="num-cell indexed-cell"><strong>Indexed: $58,743</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$48,000</div><div class="num-cell indexed-cell"><strong>Indexed: $60,268</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$51,000</div><div class="num-cell indexed-cell"><strong>Indexed: $58,806</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$39,500</div><div class="num-cell indexed-cell"><strong>Indexed: $43,247</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$44,000</div><div class="num-cell indexed-cell"><strong>Indexed: $46,130</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$46,200</div><div class="num-cell indexed-cell"><strong>Indexed: $46,200</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div><div class="earnings-row comp-year"><input type="number" class="field-year" inputmode="numeric" placeholder="Year" min="1951" max="2027"><input type="number" class="field-earnings" inputmode="decimal" placeholder="Raw $" min="0" step="1"><div class="comp-cell"><span class="comp-badge is-comp" title="Included in top 16 computation years for AIME">N Yr (Used)</span></div><div class="num-cell capped-cell">$49,000</div><div class="num-cell indexed-cell"><strong>Indexed: $49,000</strong></div><button type="button" class="btn-remove" aria-label="Remove year">×</button></div></div>
 
       <div class="note-box">
         <strong>Note on Indexing:</strong> Enter your <em>raw</em> annual Social Security–taxed earnings from your my Social Security statement (any year from 1951 onward). Years before your indexing year are automatically multiplied by the AWI ratio.
@@ -512,22 +513,20 @@
       <h2>3. Estimated SSDI Result</h2>
       <div class="result-box">
         <div class="label" id="outLabel">Estimated 2027 Monthly SSDI Check (With COLAs)</div>
-        <div class="amount" id="outFinal">$0.00</div>
-        <div style="font-size: 0.85rem; color: #065f46;" id="outSub">
-          Base PIA: $0.00 &bull; AIME: $0 &bull; Est. MFB: $0.00
-        </div>
+        <div class="amount" id="outFinal">$1,483.00</div>
+        <div style="font-size: 0.85rem; color: #065f46;" id="outSub">Base PIA: $1,443.40 • AIME: $2,180 • Est. MFB: $1,904.80</div>
       </div>
 
       <table>
-        <tr><td>Elapsed / Dropout / Computation Years</td><td class="num" id="tblYears">—</td></tr>
-        <tr><td>Applicable AIME (Rounded Down to Dollar)</td><td class="num" id="tblAime">$0</td></tr>
-        <tr><td id="tblBp1Label">90% of First Bend Point</td><td class="num" id="tblBp1">$0.00</td></tr>
-        <tr><td id="tblBp2Label">32% Between Bend Points</td><td class="num" id="tblBp2">$0.00</td></tr>
-        <tr><td id="tblBp3Label">15% Over Second Bend Point</td><td class="num" id="tblBp3">$0.00</td></tr>
-        <tr><td>Calculated Base PIA (Truncated to Dime)</td><td class="num" id="tblBasePia">$0.00</td></tr>
-        <tr><td>COLA Multiplier Applied</td><td class="num" id="tblCola">1.0000x (+0.0%)</td></tr>
-        <tr><td><strong>Final Estimated Monthly SSDI Benefit</strong></td><td class="num" id="tblFinal">$0.00</td></tr>
-      </table>
+        <tbody><tr><td>Elapsed / Dropout / Computation Years</td><td class="num" id="tblYears">20 elapsed / 4 dropout / 16 comp yrs</td></tr>
+        <tr><td>Applicable AIME (Rounded Down to Dollar)</td><td class="num" id="tblAime">$2,180</td></tr>
+        <tr><td id="tblBp1Label">90% of First Bend Point ($1,286)</td><td class="num" id="tblBp1">$1,157.40</td></tr>
+        <tr><td id="tblBp2Label">32% Between $1,286 and $7,749</td><td class="num" id="tblBp2">$286.08</td></tr>
+        <tr><td id="tblBp3Label">15% Over $7,749</td><td class="num" id="tblBp3">$0.00</td></tr>
+        <tr><td>Calculated Base PIA (Truncated to Dime)</td><td class="num" id="tblBasePia">$1,443.40</td></tr>
+        <tr><td>COLA Multiplier Applied</td><td class="num" id="tblCola">1.0280x (+2.8%)</td></tr>
+        <tr><td><strong>Final Estimated Monthly SSDI Benefit</strong></td><td class="num" id="tblFinal">$1,483.00</td></tr>
+      </tbody></table>
     </div>
 
     <div class="card">
@@ -535,21 +534,21 @@
       <div class="grid-3">
         <div>
           <label for="auxSpouses">Eligible Spouses (Child-in-Care / 62+)</label>
-          <input type="number" id="auxSpouses" inputmode="numeric" value="0" min="0" />
+          <input type="number" id="auxSpouses" inputmode="numeric" value="0" min="0">
         </div>
         <div>
           <label for="auxChildren">Eligible Children</label>
-          <input type="number" id="auxChildren" inputmode="numeric" value="0" min="0" />
+          <input type="number" id="auxChildren" inputmode="numeric" value="0" min="0">
         </div>
         <div>
           <label for="divorcedSpouses">Indep. Entitled Divorced Spouses</label>
-          <input type="number" id="divorcedSpouses" inputmode="numeric" value="0" min="0" />
+          <input type="number" id="divorcedSpouses" inputmode="numeric" value="0" min="0">
         </div>
       </div>
       <div class="grid-2" style="margin-top: 1rem;">
         <div>
           <label for="spouseOwnBenefit">Spouse's Own Monthly Benefit ($/mo)</label>
-          <input type="number" id="spouseOwnBenefit" inputmode="decimal" value="0" min="0" step="1" />
+          <input type="number" id="spouseOwnBenefit" inputmode="decimal" value="0" min="0" step="1">
           <span class="hint">Dual entitlement: pays own + excess auxiliary.</span>
         </div>
         <div>
@@ -565,17 +564,17 @@
       </div>
 
       <table>
-        <tr><td>Available Family Pool (MFB minus Worker Benefit)</td><td class="num" id="auxPool">$0.00</td></tr>
+        <tbody><tr><td>Available Family Pool (MFB minus Worker Benefit)</td><td class="num" id="auxPool">$421.80</td></tr>
         <tr><td>Gross Auxiliary Claims Before Family Cap</td><td class="num" id="auxGross">$0.00</td></tr>
         <tr><td>Family Cap Reduction Factor</td><td class="num" id="auxFactor">100.0%</td></tr>
         <tr><td>Payable Auxiliary Total</td><td class="num" id="auxPayable">$0.00</td></tr>
-        <tr><td><strong>Total Combined Household Benefit on Record</strong></td><td class="num" id="auxTotalHh">$0.00</td></tr>
-      </table>
+        <tr><td><strong>Total Combined Household Benefit on Record</strong></td><td class="num" id="auxTotalHh">$1,483.00</td></tr>
+      </tbody></table>
     </div>
 
     <div class="kofi-card">
       <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
-      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi (Optional)</a>
     </div>
 
     <div class="disclaimer">
@@ -963,5 +962,6 @@
       }
     })();
   </script>
-</body>
-</html>
+
+
+</body></html>
