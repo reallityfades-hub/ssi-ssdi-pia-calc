@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSDI Trial Work Period (TWP) & EPE Month Tracker</title>
+<!-- saved from url=(0066)https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/twp-epe.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSDI Trial Work Period (TWP) &amp; EPE Month Tracker</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -69,10 +69,12 @@
     <p>Track Your 9 TWP Months (Rolling 60-Month Window) &amp; 36-Month Extended Period of Eligibility</p>
   </header>
   <nav>
-    <a href="index.html" class="">Effects on SSI</a>
-    <a href="deeming.html" class="">Parent &amp; Spouse Deeming</a>
-    <a href="concurrent.html" class="">Concurrent (SSDI + SSI)</a>
-    <a href="twp-epe.html" class="active">TWP &amp; EPE Tracker</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/index.html">Effects on SSI</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/deeming.html">Parent &amp; Spouse Deeming</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/pia.html">SSDI PIA</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/concurrent.html">Concurrent (SSDI + SSI)</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/twp-epe.html" class="active">TWP &amp; EPE Tracker</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/cdr-diary.html">When Is My CDR?</a>
   </nav>
 
   <div class="container">
@@ -88,20 +90,20 @@
         </div>
         <div>
           <label for="tMonth">Work Month (YYYY-MM)</label>
-          <input type="month" id="tMonth" value="2027-01" />
+          <input type="month" id="tMonth" value="2027-01">
         </div>
         <div>
           <label for="tGross">Gross Earnings ($)</label>
-          <input type="number" id="tGross" value="1400" min="0" step="1" />
+          <input type="number" id="tGross" value="1400" min="0" step="1">
         </div>
         <div>
           <label for="tIrwe">IRWE Deductions ($)</label>
-          <input type="number" id="tIrwe" value="0" min="0" step="1" />
+          <input type="number" id="tIrwe" value="0" min="0" step="1">
           <span class="hint">Reduces SGA count (does not reduce TWP gross test)</span>
         </div>
         <div>
           <label for="tHours">Self-Employment Hours</label>
-          <input type="number" id="tHours" value="0" min="0" step="1" />
+          <input type="number" id="tHours" value="0" min="0" step="1">
           <span class="hint">&gt; 80 hrs/mo counts as TWP even if net earnings are low</span>
         </div>
         <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
@@ -150,14 +152,14 @@
               <th></th>
             </tr>
           </thead>
-          <tbody id="trackerBody"></tbody>
+          <tbody id="trackerBody"><tr><td colspan="6" style="text-align:center;color:#64748b;padding:1.25rem;">No months logged yet. Add a work month above or click "Load Sample Timeline".</td></tr></tbody>
         </table>
       </div>
     </div>
 
     <div class="kofi-card">
       <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
-      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">&#9749; Support on Ko-fi (Optional)</a>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi (Optional)</a>
     </div>
     <div class="disclaimer">
       Educational tracker based on SSA POMS DI 13010.035 (TWP) &amp; DI 13010.210 (EPE). Always verify official TWP/EPE dates with SSA.
@@ -344,5 +346,6 @@
 
     renderTracker();
   </script>
-</body>
-</html>
+
+
+</body></html>
