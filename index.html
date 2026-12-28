@@ -83,7 +83,1425 @@
       padding: 0 1rem;
       display: grid;
       gap: 1.25rem;
+    }<!DOCTYPE html>
+<!-- saved from url=(0054)https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2027 Effects on SSI Calculator</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #047857;
+      --success-bg: #ecfdf5;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
     }
+
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.4rem;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #172554;
+      padding: 0.65rem 0.75rem;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    nav a.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.1rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      color: var(--warn);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      margin-top: 0.75rem;
+    }
+
+    .result-box {
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .result-box .label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--success);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .result-box .amount {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--success);
+      margin: 0.25rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+
+    th,
+    td {
+      padding: 0.55rem 0.35rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .kofi-card {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+
+    .kofi-card p {
+      margin: 0 0 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .kofi-btn {
+      display: inline-block;
+      background: #29abe0;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+    }
+
+    .kofi-btn:hover {
+      background: #1d96c8;
+    }
+
+    .disclaimer {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    input[type="month"] {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="month"]:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .med-progress-wrap {
+      margin-top: 1rem;
+    }
+
+    .med-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .med-progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .med-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .med-timeline {
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .med-timeline-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      background: #ffffff;
+    }
+
+    .med-timeline-item.done {
+      border-left-color: var(--success);
+      background: #f0fdf4;
+    }
+
+    .med-timeline-item.active {
+      border-left-color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .med-timeline-item.highlight {
+      border-left-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .med-timeline-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .med-timeline-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .med-exceptions-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .ssi-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .ssi-kpi {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      background: #f8fafc;
+    }
+
+    .ssi-kpi .k-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .ssi-kpi .k-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 0.2rem;
+    }
+
+    .ssi-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ssi-btn:hover {
+      background: #172554;
+    }
+
+    .ssi-btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ssi-btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .ssi-status-pill {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pill-ok {
+      background: #dcfce7;
+      color: #065f46;
+    }
+
+    .pill-warn {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-bad {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .ssi-table-wrap {
+      overflow-x: auto;
+    }
+
+    .ssi-inline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: end;
+      margin-top: 0.75rem;
+    }
+
+    .ssi-inline-row > div {
+      flex: 1 1 160px;
+    }
+
+    .deeming-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .deeming-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2027 Effects on SSI Calculator</h1>
+    <p>Earned Income, Unearned Income &amp; Shelter-Only ISM (2027 SSA Rates)</p>
+  </header>
+
+  <nav>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/index.html" id="navSsi" class="active" onclick="showTab('ssi', event)">Effects on SSI</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/pia.html">SSDI PIA</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/concurrent.html">Concurrent (SSDI + SSI)</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/twp-epe.html">TWP &amp; EPE Tracker</a>
+    <a href="https://reallityfades-hub.github.io/ssi-ssdi-pia-calc/cdr-diary.html">When Is My CDR?</a>
+    <a href="#deeming-tracker" id="navDeeming" onclick="showTab('deeming', event)">Parent &amp; Spouse Deeming</a>
+    <a href="#medicare-tracker" id="navMedicare" onclick="showTab('medicare', event)">Medicare Eligibility</a>
+  </nav>
+
+  <div class="container">
+    <div id="ssiTab">
+    <div class="card">
+      <h2>1. Filing Status &amp; Living Arrangement (Shelter Only)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="filingStatus">Filing Status</label>
+          <select id="filingStatus" onchange="calcSSI()">
+            <option value="individual">Individual ($1,029.00 Max FBR)</option>
+            <option value="couple">Eligible Couple ($1,544.00 Max FBR)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="livingArrangement">Shelter / Living Arrangement</label>
+          <select id="livingArrangement" onchange="toggleCustomShelter(); calcSSI();">
+            <option value="own">Paying Own Shelter / Fair Share (No ISM Reduction)</option>
+            <option value="vtr">Receiving Free Shelter in Another's Household (1/3 VTR)</option>
+            <option value="pmv">Receiving Partial Shelter Help (Up to PMV Cap)</option>
+          </select>
+          <span class="hint">Food is excluded from ISM—only shelter costs apply.</span>
+        </div>
+
+        <div id="customShelterWrap" class="hidden">
+          <label for="shelterHelp">Monthly Value of Shelter Help ($/mo)</label>
+          <input type="number" id="shelterHelp" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint" id="pmvHint">Capped at PMV ($363.00 for individual)</span>
+        </div>
+
+        <div>
+          <label for="customSsiBase">Custom SSI Benefit Amount — Concurrent Benefits ($/mo, Optional)</label>
+          <input type="number" id="customSsiBase" placeholder="Leave blank for standard FBR" min="0" step="0.01" oninput="calcSSI()">
+          <span class="hint">For concurrent (SSDI + SSI) beneficiaries: enter your actual current SSI amount to override the standard 2027 FBR and ISM reduction.</span>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>Note on ISM Rules:</strong> <strong>Food is no longer included</strong> in In-Kind Support and Maintenance (ISM) calculations. Only <strong>shelter</strong> (rent, mortgage, property taxes, heating fuel, gas, electricity, water, sewer, and garbage removal) affects your SSI payment.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Monthly Income &amp; Work Exclusions</h2>
+      <div class="grid-2">
+        <div>
+          <label for="unearnedIncome">Monthly Unearned Income ($/mo)</label>
+          <input type="number" id="unearnedIncome" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint">e.g., SSDI, pension, cash gifts, workers' comp</span>
+        </div>
+
+        <div>
+          <label for="earnedIncome">Monthly Gross Earned Income ($/mo)</label>
+          <input type="number" id="earnedIncome" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint">Gross wages before taxes (or net self-employment earnings)</span>
+        </div>
+
+        <div>
+          <label for="seie">Student Earned Income Exclusion (SEIE) ($/mo)</label>
+          <input type="number" id="seie" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint">For eligible students under age 22 (if applicable)</span>
+        </div>
+
+        <div>
+          <label for="irwe">Impairment-Related Work Expenses (IRWE) ($/mo)</label>
+          <input type="number" id="irwe" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint">Disability-related work expenses deducted before the 1/2 split</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Estimated 2027 Monthly SSI Result</h2>
+      <div class="result-box">
+        <div class="label">Estimated 2027 Monthly SSI Payment</div>
+        <div class="amount" id="finalSsi">$1,029.00</div>
+        <div style="font-size: 0.85rem; color: #065f46;" id="totalIncomeNote">Total Monthly Income (SSI + Own Income): $1,029.00</div>
+      </div>
+
+      <table>
+        <tbody>
+          <tr><td id="labelFbr">2027 Federal Benefit Rate (FBR)</td><td class="num" id="rowFbr">$1,029.00</td></tr>
+          <tr><td>Less: Shelter-Only ISM / VTR Reduction</td><td class="num" id="rowShelter">-$0.00</td></tr>
+          <tr><td>Adjusted Base SSI Rate</td><td class="num" id="rowBase">$1,029.00</td></tr>
+          <tr><td>Countable Unearned Income (after $20 general exclusion)</td><td class="num" id="rowCountUnearned">$0.00</td></tr>
+          <tr><td>Countable Earned Income (after SEIE, rem. $20, $65, IRWE &amp; 1/2 split)</td><td class="num" id="rowCountEarned">$0.00</td></tr>
+          <tr><td><strong>Total Countable Income</strong></td><td class="num" id="rowTotalCountable">$0.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>4. State Supplement Calculations</h2>
+      <div class="grid-2">
+        <div>
+          <label for="stateSupplementMode">State Supplement Rule</label>
+          <select id="stateSupplementMode" onchange="calcSSI()">
+            <option value="none">None / Federal FBR Only ($0.00)</option>
+            <option value="ny_ind">New York — Optional State Supplement (Est. Individual $87.00)</option>
+            <option value="ny_cpl">New York — Optional State Supplement (Est. Couple $104.00)</option>
+            <option value="ca_ind">California — SSP Estimate (Individual $224.00)</option>
+            <option value="custom">Custom State Supplement ($/mo)</option>
+          </select>
+          <span class="hint">Federal-only baseline keeps FBR unchanged; select a state or custom amount to estimate total SSI.</span>
+        </div>
+
+        <div id="customStateWrap" class="hidden">
+          <label for="customStateSupplement">Custom State Supplement ($/mo)</label>
+          <input type="number" id="customStateSupplement" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint">Enter your state's monthly SSI supplement (if applicable).</span>
+        </div>
+      </div>
+
+      <div class="ssi-kpi-row">
+        <div class="ssi-kpi">
+          <div class="k-label">Estimated State Supplement</div>
+          <div class="k-val" id="stateSuppAmount">$0.00</div>
+        </div>
+        <div class="ssi-kpi">
+          <div class="k-label">Est. Total SSI (Fed + State)</div>
+          <div class="k-val" id="totalSsiWithState">$1,029.00</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. ABLE Account Analysis</h2>
+      <div class="grid-2">
+        <div>
+          <label for="ableBalance">ABLE Account Balance ($)</label>
+          <input type="number" id="ableBalance" value="0" min="0" step="100" oninput="calcSSI()">
+          <span class="hint">Qualifying ABLE savings balance.</span>
+        </div>
+
+        <div>
+          <label for="ableHousingSpend">Monthly ABLE Housing / Shelter Disbursement ($/mo)</label>
+          <input type="number" id="ableHousingSpend" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint">Distributions used for housing can trigger shelter-only ISM if held past month-end.</span>
+        </div>
+
+        <div>
+          <label for="ableQualified">Qualifying Disability Expenses (QDE) Status</label>
+          <select id="ableQualified" onchange="calcSSI()">
+            <option value="yes">Yes — Used / Held for Qualified Disability Expenses</option>
+            <option value="no">No — Non-Qualified Distribution Retained</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="ssi-kpi-row">
+        <div class="ssi-kpi">
+          <div class="k-label">Excluded ABLE Savings (Up to $100k)</div>
+          <div class="k-val" id="ableExcluded">$0.00</div>
+        </div>
+        <div class="ssi-kpi">
+          <div class="k-label">ABLE Countable Excess (&gt;$100k)</div>
+          <div class="k-val" id="ableExcess">$0.00</div>
+        </div>
+        <div class="ssi-kpi">
+          <div class="k-label">SSI Resource Effect</div>
+          <div class="k-val" id="ableEffect">Excluded</div>
+        </div>
+      </div>
+      <div class="note-box" id="ableNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>6. Resource-Limit Analysis</h2>
+      <div class="grid-2">
+        <div>
+          <label for="cashResources">Cash, Bank Accounts &amp; Liquid Resources ($)</label>
+          <input type="number" id="cashResources" value="0" min="0" step="50" oninput="calcSSI()">
+          <span class="hint">Checking, savings, cash on hand, non-excluded investments.</span>
+        </div>
+
+        <div>
+          <label for="excludedResources">Potentially Excluded Resources ($)</label>
+          <input type="number" id="excludedResources" value="0" min="0" step="50" oninput="calcSSI()">
+          <span class="hint">e.g., primary home, one vehicle, burial funds/PASS (informational).</span>
+        </div>
+      </div>
+
+      <div class="ssi-kpi-row">
+        <div class="ssi-kpi">
+          <div class="k-label">Resource Limit</div>
+          <div class="k-val" id="resLimitDisplay">$2,000.00</div>
+        </div>
+        <div class="ssi-kpi">
+          <div class="k-label">Countable Resources (incl. ABLE &gt;$100k)</div>
+          <div class="k-val" id="resCountableDisplay">$0.00</div>
+        </div>
+        <div class="ssi-kpi">
+          <div class="k-label">Resource Eligibility Status</div>
+          <div class="k-val" id="resStatusDisplay">Eligible</div>
+        </div>
+      </div>
+      <div class="note-box" id="resExplainNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>7. Backpay Exclusion Tracker</h2>
+      <div class="ssi-inline-row">
+        <div>
+          <label for="bpAmount">Installment Amount ($)</label>
+          <input type="number" id="bpAmount" placeholder="Amount ($)" min="0" step="50" value="0">
+        </div>
+        <div>
+          <label for="bpMonth">Receipt Month (YYYY-MM)</label>
+          <input type="month" id="bpMonth" value="2026-12">
+        </div>
+        <div>
+          <label for="bpType">Benefit Type</label>
+          <select id="bpType">
+            <option value="ssi">SSI Backpay (9-Month Exclusion)</option>
+            <option value="ssdi">SSDI / Title II Backpay (9-Month Exclusion)</option>
+          </select>
+        </div>
+        <div>
+          <button type="button" class="ssi-btn" onclick="addBackpayInstallment()">Add Installment</button>
+        </div>
+      </div>
+
+      <div class="ssi-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Installment</th>
+              <th>Type</th>
+              <th class="num">Amount</th>
+              <th>Exclusion Ends</th>
+              <th>Status (As of Calc)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="backpayBody"></tbody>
+        </table>
+      </div>
+      <div class="hint" id="backpaySummary">No backpay installments tracked yet.</div>
+    </div>
+
+    <div class="card">
+      <h2>8. Reconciliation (Expected vs. Actual SSI)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="actualSsiPaid">Actual Monthly SSI Payment Received ($/mo)</label>
+          <input type="number" id="actualSsiPaid" value="0" min="0" step="1" oninput="calcSSI()">
+          <span class="hint">Compare against your estimated total SSI (Federal + State supplement).</span>
+        </div>
+        <div>
+          <label for="reconcileMonths">Reconciliation Window (Months)</label>
+          <input type="number" id="reconcileMonths" value="1" min="1" max="24" step="1" oninput="calcSSI()">
+          <span class="hint">Multiplies monthly variance to estimate cumulative discrepancy.</span>
+        </div>
+      </div>
+
+      <div class="ssi-kpi-row">
+        <div class="ssi-kpi">
+          <div class="k-label">Expected SSI</div>
+          <div class="k-val" id="recExpected">$1,029.00</div>
+        </div>
+        <div class="ssi-kpi">
+          <div class="k-label">Monthly Variance (Actual - Expected)</div>
+          <div class="k-val" id="recMonthlyVar">-$1,029.00</div>
+        </div>
+        <div class="ssi-kpi">
+          <div class="k-label">Finding</div>
+          <div class="k-val" id="recFinding">Possible Underpayment</div>
+        </div>
+      </div>
+      <div class="note-box" id="recNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>9. Monthly History (12-Month Projection)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="historyStartMonth">Start Month</label>
+          <input type="month" id="historyStartMonth" value="2027-01" onchange="calcSSI()">
+        </div>
+        <div>
+          <label for="monthlySavingsDelta">Monthly Net Savings Change ($/mo)</label>
+          <input type="number" id="monthlySavingsDelta" value="0" step="25" oninput="calcSSI()">
+          <span class="hint">Estimated monthly change in retained cash/resources after living expenses.</span>
+        </div>
+      </div>
+
+      <div class="ssi-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th class="num">Income</th>
+              <th class="num">Est. SSI</th>
+              <th class="num">Excluded Backpay</th>
+              <th class="num">Countable Res.</th>
+              <th>Limit Status</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    </div>
+
+    <div id="deemingTab" class="hidden">
+      <div class="card">
+        <h2>1. Parent-to-Child &amp; Spouse-to-Spouse Deeming Inputs</h2>
+        <div class="grid-2">
+          <div>
+            <label for="deemingMode">Deeming Relationship</label>
+            <select id="deemingMode" onchange="calcDeeming()">
+              <option value="parent_child">Parent-to-Child Deeming</option>
+              <option value="spouse_spouse">Spouse-to-Spouse Deeming</option>
+            </select>
+            <span class="hint">Choose whether income/allocations are deemed from parents or an ineligible spouse.</span>
+          </div>
+
+          <div>
+            <label for="deemingGrossEarned">Deemor Monthly Gross Earned Income ($/mo)</label>
+            <input type="number" id="deemingGrossEarned" value="0" min="0" step="1" oninput="calcDeeming()">
+          </div>
+
+          <div>
+            <label for="deemingGrossUnearned">Deemor Monthly Unearned Income ($/mo)</label>
+            <input type="number" id="deemingGrossUnearned" value="0" min="0" step="1" oninput="calcDeeming()">
+          </div>
+
+          <div>
+            <label for="deemingIneligibleChildren">Ineligible Children in Household</label>
+            <input type="number" id="deemingIneligibleChildren" value="0" min="0" step="1" oninput="calcDeeming()">
+            <span class="hint">Used for ineligible child allocations in parent-to-child deeming.</span>
+          </div>
+
+          <div>
+            <label for="deemingEligibleChildren">Other Eligible Children in Household</label>
+            <input type="number" id="deemingEligibleChildren" value="0" min="0" step="1" oninput="calcDeeming()">
+            <span class="hint">Used for eligible child allocations in spouse-to-spouse deeming.</span>
+          </div>
+
+          <div>
+            <label for="deemingChildOwnIncome">Eligible Child's Own Countable Income ($/mo)</label>
+            <input type="number" id="deemingChildOwnIncome" value="0" min="0" step="1" oninput="calcDeeming()">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Applicable Exclusions &amp; Allocations (with Explanation)</h2>
+        <div class="deeming-summary-grid">
+          <div class="ssi-kpi">
+            <div class="k-label">General Exclusion</div>
+            <div class="k-val" id="deemGenExcl">$20.00</div>
+          </div>
+          <div class="ssi-kpi">
+            <div class="k-label">Earned Income Exclusion</div>
+            <div class="k-val" id="deemEarnedExcl">$65.00</div>
+          </div>
+          <div class="ssi-kpi">
+            <div class="k-label">Child / Spouse Allocations</div>
+            <div class="k-val" id="deemAllocTotal">$0.00</div>
+          </div>
+          <div class="ssi-kpi">
+            <div class="k-label">Estimated Deeming Remainder</div>
+            <div class="k-val" id="deemRemainder">$0.00</div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Exclusion / Allocation Item</th>
+              <th class="num">Amount</th>
+              <th>Explanation</th>
+            </tr>
+          </thead>
+          <tbody id="deemingBreakdownBody"></tbody>
+        </table>
+
+        <div class="note-box" id="deemingRuleNote"></div>
+        <ul class="deeming-list">
+          <li><strong>General Income Exclusion ($20):</strong> Applied first against unearned income; any unused portion reduces earned income.</li>
+          <li><strong>Earned Income Exclusion ($65 + 1/2 remainder):</strong> Protects a portion of wages before deeming applies.</li>
+          <li><strong>Ineligible Child Allocation (Parent-to-Child):</strong> Subtracted for each ineligible child in the household using the Federal Benefit Rate (FBR) baseline, reduced by that child's own income.</li>
+          <li><strong>Eligible Child Allocation (Spouse-to-Spouse):</strong> Subtracted for each eligible child in the household who does not receive SSI, reduced by that child's own income.</li>
+          <li><strong>Living Allowance / FBR Comparison:</strong> Parent-to-child deeming compares against the individual FBR ($1,029.00); spouse-to-spouse deeming compares against the eligible couple FBR ($1,544.00).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="medicareTab" class="hidden">
+      <div class="card">
+        <h2>1. SSDI Entitlement &amp; Special Situation</h2>
+        <div class="grid-2">
+          <div>
+            <label for="medEntitlementMonth">First Month of SSDI Entitlement</label>
+            <input type="month" id="medEntitlementMonth" value="2025-01" onchange="calcMedicare()">
+            <span class="hint">Month you became entitled to SSDI cash benefits (after any 5-month waiting period).</span>
+          </div>
+
+          <div>
+            <label for="medExceptionType">Important Exceptions / Special Situations</label>
+            <select id="medExceptionType" onchange="calcMedicare()">
+              <option value="standard">Standard SSDI (24-Month Waiting Period)</option>
+              <option value="als">ALS / Lou Gehrig's Disease (No Waiting Period)</option>
+              <option value="esrd">End-Stage Renal Disease (ESRD)</option>
+              <option value="prior">Prior SSDI / Medicare Within 60 Months (Expedited)</option>
+            </select>
+            <span class="hint">Certain conditions waive or shorten the standard 24-month rule.</span>
+          </div>
+
+          <div>
+            <label for="medReferenceMonth">Tracker As-Of Month</label>
+            <input type="month" id="medReferenceMonth" value="2026-12" onchange="calcMedicare()">
+            <span class="hint">Defaults to current month to measure waiting-period progress.</span>
+          </div>
+        </div>
+
+        <div class="note-box" id="medExceptionNote"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Projected Medicare Eligibility &amp; Waiting Period</h2>
+        <div class="result-box">
+          <div class="label">Projected Medicare Eligibility Month</div>
+          <div class="amount" id="medEligibilityDate">January 2027</div>
+          <div style="font-size: 0.88rem; color: #065f46;" id="medStatusSummary">23 of 24 waiting months completed (1 month remaining)</div>
+        </div>
+
+        <div class="med-progress-wrap">
+          <div class="med-progress-meta">
+            <span id="medProgressLabel">24-Month Waiting Period</span>
+            <span id="medProgressPct">0%</span>
+          </div>
+          <div class="med-progress-bar">
+            <div class="med-progress-fill" id="medProgressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Coverage Timeline</h2>
+        <ul class="med-timeline" id="medTimelineList"></ul>
+      </div>
+
+      <div class="card">
+        <h2>4. Key Exceptions &amp; Special Situations to Verify</h2>
+        <ul class="med-exceptions-list">
+          <li><strong>ALS (Amyotrophic Lateral Sclerosis):</strong> No 24-month waiting period; Medicare generally begins the same month SSDI cash benefits start.</li>
+          <li><strong>ESRD (Kidney Failure):</strong> Eligibility follows special ESRD rules rather than SSDI seniority (typically starting the 3rd month after dialysis begins, or earlier with home dialysis training/transplant), subject to SSA/CMS coordination.</li>
+          <li><strong>Prior Disability / Medicare (60-Month Rule):</strong> If you previously had SSDI/Medicare and become entitled again within 60 months (or 84 months for childhood disability beneficiaries in certain cases), prior months can count toward the 24-month requirement.</li>
+          <li><strong>Retroactive Entitlement:</strong> If SSA approves retroactive SSDI months, your waiting-period clock can shift earlier—verify Part A/Part B election windows promptly.</li>
+          <li><strong>SSI-Only Beneficiaries:</strong> Supplemental Security Income alone does not trigger SSDI-based Medicare (state Medicaid rules apply unless also entitled to SSDI).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kofi-card">
+      <p>These calculators are completely free to use. If they helped you navigate Social Security rules, optional tips are always appreciated to help keep these tools updated.</p>
+      <a class="kofi-btn" href="https://ko-fi.com/perfectfifths" target="_blank" rel="noopener noreferrer">☕ Support on Ko-fi (Optional)</a>
+    </div>
+
+    <div class="disclaimer">
+      Educational estimate based on 2027 Federal SSA SSI income and shelter-only ISM rules (20 CFR Part 416). State supplements are not included.
+    </div>
+  </div>
+
+  <script>
+    const IND_FBR = 1029;
+    const COUPLE_FBR = 1544;
+
+    function fmt(num) {
+      return "$" + num.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function toggleCustomShelter() {
+      const mode = document.getElementById("livingArrangement").value;
+      document.getElementById("customShelterWrap").classList.toggle("hidden", mode !== "pmv");
+    }
+
+    function calcSSI() {
+      const status = document.getElementById("filingStatus").value;
+      const fbr = status === "couple" ? COUPLE_FBR : IND_FBR;
+      const vtrAmount = Math.round((fbr / 3) * 100) / 100;
+      const pmvCap = Math.round((vtrAmount + 20) * 100) / 100;
+
+      document.getElementById("pmvHint").textContent =
+        "Capped at PMV (" + fmt(pmvCap) + " for " + (status === "couple" ? "couple" : "individual") + ")";
+
+      const customSsiRaw = document.getElementById("customSsiBase").value.trim();
+      const hasCustomSsi = customSsiRaw !== "" && !isNaN(Number(customSsiRaw)) && Number(customSsiRaw) >= 0;
+
+      let shelterReduction = 0;
+      let baseRate = 0;
+
+      if (hasCustomSsi) {
+        baseRate = Math.round(Number(customSsiRaw) * 100) / 100;
+        shelterReduction = 0;
+        document.getElementById("labelFbr").textContent = "Custom Base SSI Benefit (Concurrent Override)";
+        document.getElementById("rowFbr").textContent = fmt(baseRate);
+        document.getElementById("rowShelter").textContent = "N/A (Override)";
+      } else {
+        const arrangement = document.getElementById("livingArrangement").value;
+        if (arrangement === "vtr") {
+          shelterReduction = vtrAmount;
+        } else if (arrangement === "pmv") {
+          const help = Math.max(0, Number(document.getElementById("shelterHelp").value) || 0);
+          shelterReduction = Math.min(help, pmvCap);
+        }
+        baseRate = Math.max(0, Math.round((fbr - shelterReduction) * 100) / 100);
+        document.getElementById("labelFbr").textContent = "2027 Federal Benefit Rate (FBR)";
+        document.getElementById("rowFbr").textContent = fmt(fbr);
+        document.getElementById("rowShelter").textContent = "-" + fmt(shelterReduction);
+      }
+
+      const unearned = Math.max(0, Number(document.getElementById("unearnedIncome").value) || 0);
+      const earned = Math.max(0, Number(document.getElementById("earnedIncome").value) || 0);
+      const seie = Math.max(0, Number(document.getElementById("seie").value) || 0);
+      const irwe = Math.max(0, Number(document.getElementById("irwe").value) || 0);
+
+      // General income exclusion ($20) applies first to unearned, remainder to earned
+      const genUsedOnUnearned = Math.min(unearned, 20);
+      const remGen = 20 - genUsedOnUnearned;
+      const countableUnearned = Math.max(0, unearned - genUsedOnUnearned);
+
+      // Earned income exclusions: SEIE -> remaining $20 -> $65 -> IRWE -> 1/2 split
+      let workRem = Math.max(0, earned - seie);
+      workRem = Math.max(0, workRem - remGen);
+      workRem = Math.max(0, workRem - 65);
+      workRem = Math.max(0, workRem - irwe);
+      const countableEarned = Math.round((workRem / 2) * 100) / 100;
+
+      const totalCountable = Math.round((countableUnearned + countableEarned) * 100) / 100;
+      const finalSsi = Math.max(0, Math.round((baseRate - totalCountable) * 100) / 100);
+      const totalMonthly = Math.round((finalSsi + unearned + earned) * 100) / 100;
+
+      document.getElementById("rowBase").textContent = fmt(baseRate);
+      document.getElementById("rowCountUnearned").textContent = fmt(countableUnearned);
+      document.getElementById("rowCountEarned").textContent = fmt(countableEarned);
+      document.getElementById("rowTotalCountable").textContent = fmt(totalCountable);
+      document.getElementById("finalSsi").textContent = fmt(finalSsi);
+      document.getElementById("totalIncomeNote").textContent =
+        "Total Monthly Income (SSI + Own Income): " + fmt(totalMonthly);
+    }
+
+    const BACKPAY_INSTALLMENTS = [
+      { id: 1, label: "Installment #1", type: "ssi", amount: 1200, month: "2026-06" }
+    ];
+
+    function addBackpayInstallment() {
+      const amount = Math.max(0, Number(document.getElementById("bpAmount").value) || 0);
+      const month = document.getElementById("bpMonth").value || "2026-12";
+      const type = document.getElementById("bpType").value;
+      if (amount <= 0) return;
+      const nextNum = BACKPAY_INSTALLMENTS.length + 1;
+      BACKPAY_INSTALLMENTS.push({
+        id: Date.now(),
+        label: "Installment #" + nextNum,
+        type,
+        amount,
+        month
+      });
+      document.getElementById("bpAmount").value = "0";
+      calcSSI();
+    }
+
+    function removeBackpayInstallment(id) {
+      const idx = BACKPAY_INSTALLMENTS.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        BACKPAY_INSTALLMENTS.splice(idx, 1);
+        calcSSI();
+      }
+    }
+
+    function ymFromInputId(id, fallbackYm) {
+      const el = document.getElementById(id);
+      if (!el || !el.value) return fallbackYm;
+      const m = /^(\d{4})-(\d{2})$/.exec(el.value);
+      if (!m) return fallbackYm;
+      return Number(m[1]) * 12 + (Number(m[2]) - 1);
+    }
+
+    function formatShortYm(ym) {
+      const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const y = Math.floor(ym / 12);
+      const m = ((ym % 12) + 12) % 12;
+      return names[m] + " " + y;
+    }
+
+    function getExcludedBackpayForYm(ym) {
+      let excluded = 0;
+      for (const item of BACKPAY_INSTALLMENTS) {
+        const m = /^(\d{4})-(\d{2})$/.exec(item.month || "");
+        if (!m) continue;
+        const startYm = Number(m[1]) * 12 + (Number(m[2]) - 1);
+        const endYm = startYm + 9;
+        if (ym >= startYm && ym < endYm) {
+          excluded += item.amount;
+        }
+      }
+      return Math.round(excluded * 100) / 100;
+    }
+
+    function renderBackpayTracker(refYm) {
+      const body = document.getElementById("backpayBody");
+      if (!body) return;
+      if (BACKPAY_INSTALLMENTS.length === 0) {
+        body.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">No backpay installments added.</td></tr>';
+        document.getElementById("backpaySummary").textContent = "Excluded backpay as of reference month: $0.00";
+        return;
+      }
+      let activeExcluded = 0;
+      let expiredCountable = 0;
+      body.innerHTML = BACKPAY_INSTALLMENTS.map(item => {
+        const m = /^(\d{4})-(\d{2})$/.exec(item.month || "");
+        const startYm = m ? Number(m[1]) * 12 + (Number(m[2]) - 1) : refYm;
+        const endYm = startYm + 9;
+        const isExcluded = refYm >= startYm && refYm < endYm;
+        const isFuture = refYm < startYm;
+        if (isExcluded) activeExcluded += item.amount;
+        else if (!isFuture) expiredCountable += item.amount;
+        const badge = isFuture
+          ? '<span class="ssi-status-pill pill-warn">Scheduled</span>'
+          : isExcluded
+            ? '<span class="ssi-status-pill pill-ok">Excluded</span>'
+            : '<span class="ssi-status-pill pill-bad">May Be Countable</span>';
+        return (
+          '<tr>' +
+            '<td>' + item.label + ' (' + formatShortYm(startYm) + ')</td>' +
+            '<td>' + item.type.toUpperCase() + '</td>' +
+            '<td class="num">' + fmt(item.amount) + '</td>' +
+            '<td>' + formatShortYm(endYm) + '</td>' +
+            '<td>' + badge + '</td>' +
+            '<td class="num"><button type="button" class="ssi-btn-secondary" onclick="removeBackpayInstallment(' + item.id + ')">Remove</button></td>' +
+          '</tr>'
+        );
+      }).join("");
+      document.getElementById("backpaySummary").textContent =
+        "Excluded backpay: " + fmt(activeExcluded) + " | Potentially countable expired backpay: " + fmt(expiredCountable);
+    }
+
+    const origCalcSSI = calcSSI;
+    calcSSI = function() {
+      origCalcSSI();
+
+      const status = document.getElementById("filingStatus").value;
+      const isCouple = status === "couple";
+      const resLimit = isCouple ? 3000 : 2000;
+
+      const suppMode = document.getElementById("stateSupplementMode").value;
+      document.getElementById("customStateWrap").classList.toggle("hidden", suppMode !== "custom");
+      let stateSupp = 0;
+      if (suppMode === "ny_ind") stateSupp = 87;
+      else if (suppMode === "ny_cpl") stateSupp = 104;
+      else if (suppMode === "ca_ind") stateSupp = 224;
+      else if (suppMode === "custom") stateSupp = Math.max(0, Number(document.getElementById("customStateSupplement").value) || 0);
+
+      const finalSsiText = document.getElementById("finalSsi").textContent.replace(/[^0-9.]/g, "");
+      const fedSsi = Number(finalSsiText) || 0;
+      const totalExpectedSsi = Math.round((fedSsi + stateSupp) * 100) / 100;
+      document.getElementById("stateSuppAmount").textContent = fmt(stateSupp);
+      document.getElementById("totalSsiWithState").textContent = fmt(totalExpectedSsi);
+
+      const ableBal = Math.max(0, Number(document.getElementById("ableBalance").value) || 0);
+      const ableHousing = Math.max(0, Number(document.getElementById("ableHousingSpend").value) || 0);
+      const ableQualified = document.getElementById("ableQualified").value === "yes";
+      const ableExcluded = ableQualified ? Math.min(ableBal, 100000) : 0;
+      const ableExcess = Math.max(0, ableBal - ableExcluded);
+      document.getElementById("ableExcluded").textContent = fmt(ableExcluded);
+      document.getElementById("ableExcess").textContent = fmt(ableExcess);
+      document.getElementById("ableEffect").textContent = ableExcess > 0 ? "Excess Countable" : "Excluded";
+      document.getElementById("ableNote").innerHTML =
+        "<strong>ABLE Guidance:</strong> Balances up to $100,000 for qualified disability expenses are generally excluded for SSI resources." +
+        (ableHousing > 0 ? " Housing disbursements of " + fmt(ableHousing) + "/mo held past month-end can affect shelter-only ISM." : "") +
+        (!ableQualified ? " Non-qualified funds may lose exclusion protections." : "");
+
+      const cashRes = Math.max(0, Number(document.getElementById("cashResources").value) || 0);
+      const exclRes = Math.max(0, Number(document.getElementById("excludedResources").value) || 0);
+      const now = new Date();
+      const refYm = ymFromInputId("historyStartMonth", now.getFullYear() * 12 + now.getMonth());
+
+      renderBackpayTracker(refYm);
+      let expiredBackpay = 0;
+      for (const item of BACKPAY_INSTALLMENTS) {
+        const m = /^(\d{4})-(\d{2})$/.exec(item.month || "");
+        if (!m) continue;
+        const startYm = Number(m[1]) * 12 + (Number(m[2]) - 1);
+        if (refYm >= startYm + 9) expiredBackpay += item.amount;
+      }
+
+      const countableRes = Math.round((cashRes + ableExcess + expiredBackpay) * 100) / 100;
+      const overLimit = countableRes > resLimit;
+      document.getElementById("resLimitDisplay").textContent = fmt(resLimit);
+      document.getElementById("resCountableDisplay").textContent = fmt(countableRes);
+      document.getElementById("resStatusDisplay").textContent = overLimit ? "Over Limit" : "Eligible";
+      document.getElementById("resExplainNote").innerHTML =
+        "<strong>Resource Summary:</strong> Countable resources are " + fmt(countableRes) + " vs. the " + fmt(resLimit) + " limit." +
+        (exclRes > 0 ? " Informational excluded resources noted: " + fmt(exclRes) + "." : "") +
+        (overLimit ? " Exceeding the resource limit can suspend or end SSI eligibility." : " Within the SSI resource threshold.");
+
+      const actualPaid = Math.max(0, Number(document.getElementById("actualSsiPaid").value) || 0);
+      const recMonths = Math.max(1, Math.min(24, Number(document.getElementById("reconcileMonths").value) || 1));
+      const monthlyVar = Math.round((actualPaid - totalExpectedSsi) * 100) / 100;
+      const cumVar = Math.round(monthlyVar * recMonths * 100) / 100;
+      let finding = "Matches Estimate";
+      if (monthlyVar > 0.01) finding = "Possible Overpayment";
+      else if (monthlyVar < -0.01) finding = "Possible Underpayment";
+      document.getElementById("recExpected").textContent = fmt(totalExpectedSsi);
+      document.getElementById("recMonthlyVar").textContent = (monthlyVar >= 0 ? "+" : "-") + fmt(Math.abs(monthlyVar));
+      document.getElementById("recFinding").textContent = finding;
+      document.getElementById("recNote").innerHTML =
+        "<strong>Reconciliation (" + recMonths + " mo):</strong> Cumulative variance is " +
+        (cumVar >= 0 ? "+" : "-") + fmt(Math.abs(cumVar)) +
+        ". Verify state supplements, retroactive adjustments, and reported wages with SSA.";
+
+      const unearned = Math.max(0, Number(document.getElementById("unearnedIncome").value) || 0);
+      const earned = Math.max(0, Number(document.getElementById("earnedIncome").value) || 0);
+      const delta = Number(document.getElementById("monthlySavingsDelta").value) || 0;
+      const histBody = document.getElementById("monthlyHistoryBody");
+      const rows = [];
+      let runningCash = cashRes;
+      for (let i = 0; i < 12; i++) {
+        const mYm = refYm + i;
+        if (i > 0) runningCash = Math.max(0, runningCash + delta);
+        const exclBp = getExcludedBackpayForYm(mYm);
+        let expBp = 0;
+        for (const item of BACKPAY_INSTALLMENTS) {
+          const m = /^(\d{4})-(\d{2})$/.exec(item.month || "");
+          if (!m) continue;
+          const startYm = Number(m[1]) * 12 + (Number(m[2]) - 1);
+          if (mYm >= startYm + 9) expBp += item.amount;
+        }
+        const mCountableRes = Math.round((runningCash + ableExcess + expBp) * 100) / 100;
+        const mOver = mCountableRes > resLimit;
+        rows.push(
+          '<tr>' +
+            '<td>' + formatShortYm(mYm) + '</td>' +
+            '<td class="num">' + fmt(unearned + earned) + '</td>' +
+            '<td class="num">' + fmt(totalExpectedSsi) + '</td>' +
+            '<td class="num">' + fmt(exclBp) + '</td>' +
+            '<td class="num">' + fmt(mCountableRes) + '</td>' +
+            '<td>' + (mOver ? '<span class="ssi-status-pill pill-bad">Over Limit</span>' : '<span class="ssi-status-pill pill-ok">Within Limit</span>') + '</td>' +
+          '</tr>'
+        );
+      }
+      histBody.innerHTML = rows.join("");
+    };
+
+    toggleCustomShelter();
+    calcSSI();
+
+    const MED_MONTH_NAMES = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    function parseYm(val, fallbackYm) {
+      const match = /^(\d{4})-(\d{2})$/.exec(val || "");
+      if (!match) return fallbackYm;
+      const year = Number(match[1]);
+      const monthIndex = Number(match[2]) - 1;
+      if (monthIndex < 0 || monthIndex > 11) return fallbackYm;
+      return year * 12 + monthIndex;
+    }
+
+    function formatYm(ym) {
+      const year = Math.floor(ym / 12);
+      const monthIndex = ((ym % 12) + 12) % 12;
+      return MED_MONTH_NAMES[monthIndex] + " " + year;
+    }
+
+    function showTab(tab, event) {
+      if (event) event.preventDefault();
+      const isMedicare = tab === "medicare";
+      const isDeeming = tab === "deeming";
+      document.getElementById("ssiTab").classList.toggle("hidden", isMedicare || isDeeming);
+      document.getElementById("deemingTab").classList.toggle("hidden", !isDeeming);
+      document.getElementById("medicareTab").classList.toggle("hidden", !isMedicare);
+      document.getElementById("navSsi").classList.toggle("active", !isMedicare && !isDeeming);
+      document.getElementById("navDeeming").classList.toggle("active", isDeeming);
+      document.getElementById("navMedicare").classList.toggle("active", isMedicare);
+      if (isDeeming) calcDeeming();
+      if (isMedicare) calcMedicare();
+    }
+
+    function calcDeeming() {
+      const mode = document.getElementById("deemingMode").value;
+      const earned = Math.max(0, Number(document.getElementById("deemingGrossEarned").value) || 0);
+      const unearned = Math.max(0, Number(document.getElementById("deemingGrossUnearned").value) || 0);
+      const ineligibleChildren = Math.max(0, Math.floor(Number(document.getElementById("deemingIneligibleChildren").value) || 0));
+      const eligibleChildren = Math.max(0, Math.floor(Number(document.getElementById("deemingEligibleChildren").value) || 0));
+      const childOwnIncome = Math.max(0, Number(document.getElementById("deemingChildOwnIncome").value) || 0);
+
+      const genExcl = Math.min(20, unearned + earned);
+      const genOnUnearned = Math.min(20, unearned);
+      const remGen = 20 - genOnUnearned;
+      const countableUnearned = Math.max(0, unearned - genOnUnearned);
+
+      const earnedAfterGen = Math.max(0, earned - remGen);
+      const earnedExcl65 = Math.min(65, earnedAfterGen);
+      const countableEarned = Math.max(0, (earnedAfterGen - earnedExcl65) / 2);
+
+      const allocPerChild = Math.max(0, Math.round((IND_FBR / 2) * 100) / 100);
+      const childCount = mode === "parent_child" ? ineligibleChildren : eligibleChildren;
+      const rawChildAlloc = childCount * allocPerChild;
+      const childAlloc = Math.max(0, rawChildAlloc - childOwnIncome);
+
+      const baselineAllowance = mode === "spouse_spouse" ? COUPLE_FBR : IND_FBR;
+      const combinedIncome = countableUnearned + countableEarned;
+      const deemRemainder = Math.max(0, Math.round((combinedIncome - childAlloc) * 100) / 100);
+
+      document.getElementById("deemGenExcl").textContent = fmt(genExcl);
+      document.getElementById("deemEarnedExcl").textContent = fmt(earnedExcl65);
+      document.getElementById("deemAllocTotal").textContent = fmt(childAlloc);
+      document.getElementById("deemRemainder").textContent = fmt(deemRemainder);
+
+      const rows = [
+        ["General Income Exclusion ($20)", fmt(genExcl), "Applied first to unearned income, then any remainder to earned income."],
+        ["Earned Income Exclusion ($65)", fmt(earnedExcl65), "Deducted from gross wages before applying the 1/2 earned-income split."],
+        ["Earned Income 1/2 Split Reduction", fmt(Math.max(0, (earnedAfterGen - earnedExcl65) - countableEarned)), "Half of remaining earned wages is excluded before deeming."],
+        [
+          mode === "parent_child" ? "Ineligible Child Allocation(s)" : "Eligible Child Allocation(s)",
+          fmt(childAlloc),
+          childCount + " child(ren) at " + fmt(allocPerChild) + " baseline each, less " + fmt(childOwnIncome) + " own income."
+        ]
+      ];
+
+      document.getElementById("deemingBreakdownBody").innerHTML = rows.map(r =>
+        "<tr><td><strong>" + r[0] + "</strong></td><td class=\"num\">" + r[1] + "</td><td>" + r[2] + "</td></tr>"
+      ).join("");
+
+      document.getElementById("deemingRuleNote").innerHTML =
+        "<strong>" + (mode === "parent_child" ? "Parent-to-Child" : "Spouse-to-Spouse") + " Summary:</strong> " +
+        "Reference living allowance is " + fmt(baselineAllowance) + ". Countable deemor income after exclusions is " +
+        fmt(combinedIncome) + "; after child allocations (" + fmt(childAlloc) + "), estimated deeming remainder is " + fmt(deemRemainder) + ".";
+    }
+
+    function calcMedicare() {
+      const now = new Date();
+      const defaultRefYm = now.getFullYear() * 12 + now.getMonth();
+
+      const entitlementYm = parseYm(document.getElementById("medEntitlementMonth").value, defaultRefYm);
+      const refYm = parseYm(document.getElementById("medReferenceMonth").value, defaultRefYm);
+      const exceptionType = document.getElementById("medExceptionType").value;
+
+      let waitMonths = 24;
+      let noteText = "";
+      if (exceptionType === "als") {
+        waitMonths = 0;
+        noteText = "<strong>ALS Exception Active:</strong> The 24-month Medicare waiting period is waived; coverage is projected to start in your first month of SSDI entitlement.";
+      } else if (exceptionType === "esrd") {
+        waitMonths = 0;
+        noteText = "<strong>ESRD Special Situation:</strong> Enter your SSDI entitlement month as a baseline reference, but verify your exact ESRD start month with SSA/Medicare because dialysis/transplant timing governs ESRD coverage.";
+      } else if (exceptionType === "prior") {
+        waitMonths = 0;
+        noteText = "<strong>Prior Entitlement Check:</strong> If your prior Medicare eligibility ended within the lookback window, remaining waiting months may be waived or shortened—confirm exact credit with SSA.";
+      } else {
+        waitMonths = 24;
+        noteText = "<strong>Standard 24-Month Rule:</strong> Medicare Part A and Part B generally begin in the 25th month of SSDI entitlement (after 24 full entitlement months).";
+      }
+      document.getElementById("medExceptionNote").innerHTML = noteText;
+
+      const eligibilityYm = entitlementYm + waitMonths;
+
+      let completedMonths = 0;
+      let statusText = "";
+      let pct = 100;
+
+      if (waitMonths === 0) {
+        completedMonths = 0;
+        pct = refYm >= eligibilityYm ? 100 : 0;
+        statusText = refYm >= eligibilityYm
+          ? "Waiting period waived — eligible as of " + formatYm(eligibilityYm)
+          : "Waiting period waived — starts " + formatYm(eligibilityYm);
+      } else {
+        const elapsed = Math.max(0, refYm - entitlementYm);
+        completedMonths = Math.min(waitMonths, elapsed);
+        pct = Math.round((completedMonths / waitMonths) * 100);
+        const remaining = Math.max(0, eligibilityYm - refYm);
+        if (remaining === 0) {
+          statusText = "24 of 24 waiting months completed — eligible now (" + formatYm(eligibilityYm) + ")";
+        } else {
+          statusText = completedMonths + " of " + waitMonths + " waiting months completed (" + remaining + " month" + (remaining === 1 ? "" : "s") + " remaining)";
+        }
+      }
+
+      document.getElementById("medEligibilityDate").textContent = formatYm(eligibilityYm);
+      document.getElementById("medStatusSummary").textContent = statusText;
+      document.getElementById("medProgressLabel").textContent =
+        waitMonths === 0 ? "Waived / Expedited Track" : "24-Month Waiting Period";
+      document.getElementById("medProgressPct").textContent = pct + "%";
+      document.getElementById("medProgressFill").style.width = pct + "%";
+
+      const milestones = [
+        {
+          ym: entitlementYm,
+          title: "SSDI Entitlement Begins",
+          desc: "Baseline month for SSDI cash benefit entitlement.",
+          kind: "entitlement"
+        }
+      ];
+
+      if (waitMonths === 24) {
+        milestones.push({
+          ym: entitlementYm + 12,
+          title: "12-Month Midpoint",
+          desc: "Halfway through the 24-month SSDI Medicare waiting period.",
+          kind: "mid"
+        });
+        milestones.push({
+          ym: entitlementYm + 23,
+          title: "24th Waiting Month (Final Pre-Coverage Month)",
+          desc: "Last month of the waiting period before coverage takes effect.",
+          kind: "mid"
+        });
+      }
+
+      milestones.push({
+        ym: eligibilityYm,
+        title: "Projected Medicare Coverage Start (Parts A & B)",
+        desc: "Expected first month of Medicare eligibility; review Part B/Medigap/Advantage options.",
+        kind: "start"
+      });
+
+      const listEl = document.getElementById("medTimelineList");
+      listEl.innerHTML = milestones.map(m => {
+        let cls = "med-timeline-item";
+        let badge = "Upcoming";
+        if (m.kind === "start") {
+          cls += refYm >= m.ym ? " done" : " highlight";
+          badge = refYm >= m.ym ? "Active / Reached" : "Target Start";
+        } else if (refYm > m.ym) {
+          cls += " done";
+          badge = "Completed";
+        } else if (refYm === m.ym) {
+          cls += " active";
+          badge = "Current Month";
+        }
+
+        return (
+          '<li class="' + cls + '">' +
+            '<div class="med-timeline-top">' +
+              '<span>' + m.title + ' — ' + formatYm(m.ym) + '</span>' +
+              '<span>' + badge + '</span>' +
+            '</div>' +
+            '<div class="med-timeline-desc">' + m.desc + '</div>' +
+          '</li>'
+        );
+      }).join("");
+    }
+
+    calcMedicare();
+  </script>
+
+
+
+</body></html>
 
     .card {
       background: var(--card);
